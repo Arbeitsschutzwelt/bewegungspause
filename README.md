@@ -9,7 +9,8 @@ Ein Angebot von **NAS – Neuweg Arbeitsschutzmedien und Seminare**, Dipl.-Ing. 
 
 ## Installation
 
-**Als .exe:** `Bewegungspause.exe` in einen festen Ordner legen und doppelklicken. Python ist nicht nötig.
+**Als .exe:** [Bewegungspause.exe herunterladen](https://github.com/Arbeitsschutzwelt/bewegungspause/releases/latest/download/Bewegungspause.exe),
+in einen festen Ordner legen und doppelklicken. Python ist nicht nötig.
 Der erste Start kann einige Sekunden dauern.
 
 Die .exe ist nicht signiert. Windows zeigt deshalb beim ersten Start eventuell „Der Computer wurde durch

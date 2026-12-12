@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.6.1
+
+- Keine neuen Funktionen: Diese Version prüft, ob Updates über GitHub ankommen.
+- README: Link zum Herunterladen
+
 ## 2.6
 
 - Updates: Die App sucht auf Wunsch einmal täglich bei GitHub nach einer neuen Version und installiert sie nach
