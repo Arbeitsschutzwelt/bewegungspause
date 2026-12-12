@@ -1,0 +1,510 @@
+[
+  {
+    "id": "nacken",
+    "name": "Nacken seitlich dehnen",
+    "region": "Nacken",
+    "haltung": "beides",
+    "dauer": 40,
+    "ziel": "Dehnt die seitliche Nackenmuskulatur.",
+    "schritte": ["Aufrecht bleiben, Schultern locker tief lassen.", "Kopf langsam zur rechten Schulter neigen, 15 Sekunden halten.", "Zur Mitte zurück, dann links."],
+    "atmung": "Beim Ausatmen sanft tiefer sinken.",
+    "vorsicht": "Nicht bei Schwindel oder akuten Nackenbeschwerden; nie ruckartig ziehen.",
+    "quelle": "",
+    "ansicht": "vorne",
+    "basis": "stehen",
+    "betont": ["hals"],
+    "phasen": [
+      {"text": "Mitte", "halten": 0.7, "pose": {}},
+      {"text": "Zu einer Seite neigen", "halten": 1.8, "pose": {"kopf": -26}},
+      {"text": "Mitte", "halten": 0.7, "pose": {}},
+      {"text": "Zur anderen Seite neigen", "halten": 1.8, "pose": {"kopf": 26}}
+    ],
+    "ablauf": [
+      {"runden": 1, "schritte": [[1, 2, 15], [2, 2, 1], [3, 2, 15], [0, 2, 1]]}
+    ]
+  },
+  {
+    "id": "kopfdrehen",
+    "name": "Kopf drehen",
+    "region": "Nacken",
+    "haltung": "beides",
+    "dauer": 30,
+    "ziel": "Mobilisiert die Halswirbelsäule.",
+    "schritte": ["Aufrecht sitzen oder stehen, Schultern tief.", "Kopf langsam nach rechts drehen, zur Mitte, nach links.", "5 Mal je Seite."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Nicht bei Schwindel; nur so weit drehen, wie es schmerzfrei geht.",
+    "quelle": "angelehnt an DGUV Regel 115-401, S. 74",
+    "ansicht": "vorne",
+    "basis": "sitzen",
+    "betont": ["kopf"],
+    "phasen": [
+      {"text": "Mitte", "halten": 0.4, "pose": {}},
+      {"text": "Zu einer Seite drehen", "halten": 1, "pose": {"kopf_drehung": -55}},
+      {"text": "Mitte", "halten": 0.4, "pose": {}},
+      {"text": "Zur anderen Seite drehen", "halten": 1, "pose": {"kopf_drehung": 55}}
+    ],
+    "ablauf": [
+      {"runden": 5, "schritte": [[1, 1.2, 0.8], [2, 0.7, 0.3], [3, 1.2, 0.8], [0, 0.7, 0.3]]}
+    ]
+  },
+  {
+    "id": "kinn",
+    "name": "Kinn zurückziehen",
+    "region": "Nacken",
+    "haltung": "beides",
+    "dauer": 40,
+    "ziel": "Gleicht die vorgeschobene Kopfhaltung aus.",
+    "schritte": ["Blick geradeaus, Schultern locker.", "Kinn waagerecht nach hinten schieben, 3 Sekunden halten.", "Lösen, 8 Mal wiederholen."],
+    "atmung": "Beim Zurückschieben ausatmen.",
+    "vorsicht": "Kopf nicht in den Nacken legen; bei Schmerz oder Kribbeln abbrechen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "sitzen",
+    "betont": ["hals"],
+    "phasen": [
+      {"text": "Kopf locker", "halten": 0.6, "pose": {"kopf_dx": 9, "kopf": 6}},
+      {"text": "Kinn zurückschieben", "halten": 1.5, "pose": {"kopf_dx": -4}}
+    ],
+    "ablauf": [
+      {"runden": 8, "schritte": [[1, 1, 3], [0, 1, 0]]}
+    ]
+  },
+  {
+    "id": "schulter",
+    "name": "Schulterkreisen",
+    "region": "Schultern",
+    "haltung": "beides",
+    "dauer": 30,
+    "ziel": "Lockert Schultern und oberen Rücken.",
+    "schritte": ["Arme locker hängen lassen.", "Schultern nach vorne, hoch, nach hinten und tief führen.", "5 Mal rückwärts, dann 5 Mal vorwärts."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Bei akuten Schulterschmerzen kleiner kreisen oder auslassen.",
+    "quelle": "angelehnt an DGUV Regel 115-401, S. 74",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "betont": ["schultern"],
+    "phasen": [
+      {"text": "Nach vorne", "halten": 0.1, "pose": {"schulter_dx": 8}},
+      {"text": "Hochziehen", "halten": 0.1, "pose": {"schulter": 9}},
+      {"text": "Nach hinten", "halten": 0.1, "pose": {"schulter_dx": -8}},
+      {"text": "Tief sinken", "halten": 0.2, "pose": {"schulter": -6}}
+    ],
+    "ablauf": [
+      {"runden": 5, "schritte": [[0, 0.65, 0.1], [1, 0.65, 0.1], [2, 0.65, 0.1], [3, 0.65, 0.1]]},
+      {"runden": 5, "schritte": [[2, 0.65, 0.1], [1, 0.65, 0.1], [0, 0.65, 0.1], [3, 0.65, 0.1]]}
+    ]
+  },
+  {
+    "id": "brust",
+    "name": "Brust öffnen",
+    "region": "Schultern",
+    "haltung": "beides",
+    "dauer": 30,
+    "ziel": "Dehnt Brust und vordere Schulter.",
+    "schritte": ["Hände hinter dem Rücken verschränken.", "Arme strecken, Brust nach vorne öffnen.", "20 Sekunden halten."],
+    "atmung": "Tief in den Brustkorb atmen.",
+    "vorsicht": "Nicht ins Hohlkreuz fallen; nicht nach Schulterluxation.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "betont": ["arme"],
+    "phasen": [
+      {"text": "Hände nach hinten", "halten": 0.7, "pose": {"oa_l": -12, "ua_l": -25, "oa_r": -12, "ua_r": -25}},
+      {"text": "Arme strecken, Brust öffnen", "halten": 2.2, "pose": {"oa_l": -50, "ua_l": -50, "oa_r": -50, "ua_r": -50, "rumpf": -4, "kopf": -4}}
+    ],
+    "ablauf": [
+      {"runden": 1, "schritte": [[0, 1, 2], [1, 2, 20], {"text": "Lösen", "weg": 2, "halten": 3, "phase": 0}]}
+    ]
+  },
+  {
+    "id": "aufrichten",
+    "name": "Rund machen und aufrichten",
+    "region": "Rücken",
+    "haltung": "beides",
+    "dauer": 40,
+    "ziel": "Mobilisiert die Brustwirbelsäule.",
+    "schritte": ["Rücken rund machen, Schultern nach vorne, Daumen nach innen.", "Aufrichten, Schultern nach hinten, Daumen nach außen.", "8 Mal im Atemrhythmus."],
+    "atmung": "Rund machen: ausatmen. Aufrichten: einatmen.",
+    "vorsicht": "Bei akuten Rückenschmerzen oder Bandscheibenvorfall nur nach ärztlicher Rücksprache.",
+    "quelle": "angelehnt an DGUV Regel 115-401, S. 74",
+    "ansicht": "seite",
+    "basis": "sitzen",
+    "betont": ["rumpf"],
+    "phasen": [
+      {"text": "Rund machen, ausatmen", "halten": 1, "pose": {"rumpf": 20, "bauch": 11, "kopf": 28, "oa_l": 22, "ua_l": 15, "oa_r": 22, "ua_r": 15}},
+      {"text": "Aufrichten, einatmen", "halten": 1, "pose": {"rumpf": -5, "bauch": -4, "kopf": -6, "oa_l": -22, "ua_l": -10, "oa_r": -22, "ua_r": -10}}
+    ],
+    "ablauf": [
+      {"runden": 8, "schritte": [[0, 1.5, 1], [1, 1.5, 1]]}
+    ]
+  },
+  {
+    "id": "strecken",
+    "name": "Nach oben strecken",
+    "region": "Rücken",
+    "haltung": "beides",
+    "dauer": 30,
+    "ziel": "Streckt Rücken und Flanken.",
+    "schritte": ["Beide Arme nach oben führen.", "Abwechselnd rechts und links noch etwas höher greifen.", "10 Mal wechseln."],
+    "atmung": "Beim Strecken einatmen, beim Lösen ausatmen.",
+    "vorsicht": "Bei Schulterschmerzen Arme nur bis Schulterhöhe heben.",
+    "quelle": "",
+    "ansicht": "vorne",
+    "basis": "stehen",
+    "betont": ["arme"],
+    "phasen": [
+      {"text": "Arme nach oben", "halten": 0.5, "pose": {"oa_l": -160, "ua_l": -172, "oa_r": 160, "ua_r": 172}},
+      {"text": "Mit einem Arm höher greifen", "halten": 0.9, "pose": {"oa_l": -180, "ua_l": -180, "oa_r": 145, "ua_r": 165, "rumpf": 5}},
+      {"text": "Mit dem anderen Arm höher greifen", "halten": 0.9, "pose": {"oa_l": -145, "ua_l": -165, "oa_r": 180, "ua_r": 180, "rumpf": -5}}
+    ],
+    "ablauf": [
+      {"runden": 1, "schritte": [[0, 1, 1]]},
+      {"runden": 5, "schritte": [[1, 1, 1.5], [2, 1, 1.5]], "zaehlen": [0, 1]},
+      {"runden": 1, "schritte": [[0, 1, 2]]}
+    ]
+  },
+  {
+    "id": "rumpf",
+    "name": "Rumpf drehen im Stehen",
+    "region": "Rücken",
+    "haltung": "stehen",
+    "dauer": 30,
+    "ziel": "Mobilisiert die Wirbelsäule.",
+    "schritte": ["Hüftbreit stehen, Arme vor der Brust kreuzen.", "Oberkörper langsam nach rechts, dann nach links drehen.", "Das Becken bleibt stehen, 10 Mal wechseln."],
+    "atmung": "Beim Drehen ausatmen.",
+    "vorsicht": "Langsam drehen; nicht bei akutem Bandscheibenvorfall.",
+    "quelle": "",
+    "ansicht": "vorne",
+    "basis": "stehen",
+    "betont": ["rumpf"],
+    "phasen": [
+      {"text": "Mitte", "halten": 0.3, "pose": {"oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}},
+      {"text": "Zu einer Seite drehen", "halten": 0.9, "pose": {"drehung": -50, "oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}},
+      {"text": "Mitte", "halten": 0.3, "pose": {"oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}},
+      {"text": "Zur anderen Seite drehen", "halten": 0.9, "pose": {"drehung": 50, "oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}}
+    ],
+    "ablauf": [
+      {"runden": 5, "schritte": [[1, 1.2, 1], [2, 0.6, 0.2], [3, 1.2, 1], [0, 0.6, 0.2]], "zaehlen": [0, 2]}
+    ]
+  },
+  {
+    "id": "sitzdrehung",
+    "name": "Rumpf drehen im Sitzen",
+    "region": "Rücken",
+    "haltung": "sitzen",
+    "dauer": 56,
+    "ziel": "Mobilisiert die Brustwirbelsäule.",
+    "schritte": ["Aufrecht sitzen, Füße fest am Boden, Arme kreuzen.", "Oberkörper nach rechts drehen, 5 Sekunden halten.", "Seite wechseln, 4 Mal je Seite."],
+    "atmung": "Beim Drehen ausatmen.",
+    "vorsicht": "Drehstuhl ruhig halten; nicht bei akutem Bandscheibenvorfall.",
+    "quelle": "",
+    "ansicht": "vorne",
+    "basis": "sitzen",
+    "betont": ["rumpf"],
+    "phasen": [
+      {"text": "Mitte", "halten": 0.3, "pose": {"oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}},
+      {"text": "Zu einer Seite drehen", "halten": 1.4, "pose": {"drehung": -50, "oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}},
+      {"text": "Mitte", "halten": 0.3, "pose": {"oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}},
+      {"text": "Zur anderen Seite drehen", "halten": 1.4, "pose": {"drehung": 50, "oa_l": -22, "ua_l": 115, "oa_r": 22, "ua_r": -115}}
+    ],
+    "ablauf": [
+      {"runden": 4, "schritte": [[1, 1, 5], [2, 0.8, 0.2], [3, 1, 5], [0, 0.8, 0.2]]}
+    ]
+  },
+  {
+    "id": "seitbeuge",
+    "name": "Zur Seite beugen",
+    "region": "Rücken",
+    "haltung": "stehen",
+    "dauer": 40,
+    "ziel": "Dehnt die seitliche Rumpfmuskulatur.",
+    "schritte": ["Hüftbreit stehen, einen Arm über den Kopf führen.", "Zur Gegenseite neigen, 15 Sekunden halten.", "Seite wechseln."],
+    "atmung": "Gleichmäßig in die gedehnte Seite atmen.",
+    "vorsicht": "Nicht nach vorne kippen; bei Rückenschmerzen auslassen.",
+    "quelle": "",
+    "ansicht": "vorne",
+    "basis": "stehen",
+    "betont": ["rumpf"],
+    "phasen": [
+      {"text": "Aufrecht", "halten": 0.4, "pose": {}},
+      {"text": "Zu einer Seite neigen", "halten": 1.6, "pose": {"rumpf": -18, "oa_r": 190, "ua_r": 225, "becken_dx": 4}},
+      {"text": "Aufrecht", "halten": 0.4, "pose": {}},
+      {"text": "Zur anderen Seite neigen", "halten": 1.6, "pose": {"rumpf": 18, "oa_l": -190, "ua_l": -225, "becken_dx": -4}}
+    ],
+    "ablauf": [
+      {"runden": 1, "schritte": [[1, 2, 15], [2, 2, 1], [3, 2, 15], [0, 2, 1]]}
+    ]
+  },
+  {
+    "id": "huefte",
+    "name": "Hüftbeuger dehnen",
+    "region": "Hüfte",
+    "haltung": "stehen",
+    "dauer": 50,
+    "ziel": "Dehnt den vom Sitzen verkürzten Hüftbeuger.",
+    "schritte": ["Großer Ausfallschritt, bei Bedarf am Tisch festhalten.", "Oberkörper aufrecht, Becken nach vorne schieben.", "20 Sekunden halten, Seite wechseln."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Vorderes Knie nicht über die Zehen; bei Hüft- oder Knieproblemen auslassen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "betont": ["huefte"],
+    "phasen": [
+      {"text": "Ausfallschritt", "halten": 0.6, "pose": {"os_r": 36, "us_r": -4, "os_l": -28, "us_l": -30, "fuss_l": 78, "becken_dx": -8}},
+      {"text": "Becken nach vorne schieben", "halten": 2, "pose": {"os_r": 48, "us_r": -10, "os_l": -38, "us_l": -46, "fuss_l": 72, "becken_dx": 2, "rumpf": -3}}
+    ],
+    "ablauf": [
+      {"runden": 1, "schritte": [[0, 1, 1], [1, 1.5, 20], {"text": "Seite wechseln", "weg": 1.5, "halten": 0.5, "pose": {}}, {"text": "Ausfallschritt, anderes Bein vorn", "weg": 1.5, "halten": 1.5, "pose": {"os_l": 36, "us_l": -4, "os_r": -28, "us_r": -30, "fuss_r": 78, "becken_dx": -8}}, {"text": "Becken nach vorne schieben", "weg": 1.5, "halten": 20, "pose": {"os_l": 48, "us_l": -10, "os_r": -38, "us_r": -46, "fuss_r": 72, "becken_dx": 2, "rumpf": -3}}]}
+    ]
+  },
+  {
+    "id": "beinheben",
+    "name": "Bein seitlich heben",
+    "region": "Hüfte",
+    "haltung": "stehen",
+    "dauer": 60,
+    "ziel": "Kräftigt die seitliche Hüftmuskulatur.",
+    "schritte": ["Am Tisch festhalten, aufrecht stehen.", "Ein Bein langsam zur Seite heben und senken.", "10 Mal je Seite."],
+    "atmung": "Beim Heben ausatmen.",
+    "vorsicht": "Sicher festhalten; nicht bei frischen Hüftoperationen.",
+    "quelle": "",
+    "ansicht": "vorne",
+    "basis": "stehen",
+    "betont": ["beine"],
+    "phasen": [
+      {"text": "Stehen", "halten": 0.4, "pose": {}},
+      {"text": "Bein zur Seite heben", "halten": 0.9, "pose": {"os_r": 32, "us_r": 32, "fuss_r": 80, "becken_dx": -5}},
+      {"text": "Absenken", "halten": 0.3, "pose": {}},
+      {"text": "Andere Seite", "halten": 0.9, "pose": {"os_l": -32, "us_l": -32, "fuss_l": -80, "becken_dx": 5}}
+    ],
+    "ablauf": [
+      {"runden": 10, "schritte": [[1, 1.2, 0.5], [2, 1, 0.3], [3, 1.2, 0.5], {"text": "Absenken", "weg": 1, "halten": 0.3, "phase": 0}]}
+    ]
+  },
+  {
+    "id": "kniebeuge",
+    "name": "Kniebeugen",
+    "region": "Beine",
+    "haltung": "stehen",
+    "dauer": 45,
+    "ziel": "Kräftigt Beine und Gesäß, regt den Kreislauf an.",
+    "schritte": ["Füße hüftbreit, Arme nach vorne.", "Gesäß nach hinten schieben, Knie beugen.", "Langsam hoch, 10 Mal."],
+    "atmung": "Runter einatmen, hoch ausatmen.",
+    "vorsicht": "Bei Kniebeschwerden nur leicht beugen oder auslassen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "betont": ["beine"],
+    "phasen": [
+      {"text": "Aufrecht stehen", "halten": 0.4, "pose": {"oa_l": 60, "ua_l": 80, "oa_r": 60, "ua_r": 80}},
+      {"text": "Knie beugen", "halten": 0.8, "pose": {"os_l": 62, "us_l": -28, "os_r": 62, "us_r": -28, "rumpf": 30, "kopf": -15, "oa_l": 85, "ua_l": 88, "oa_r": 85, "ua_r": 88, "becken_dx": -16}}
+    ],
+    "ablauf": [
+      {"runden": 10, "schritte": [[1, 1.8, 0.5], [0, 1.8, 0.4]]}
+    ]
+  },
+  {
+    "id": "waden",
+    "name": "Wadenheben",
+    "region": "Beine",
+    "haltung": "stehen",
+    "dauer": 45,
+    "ziel": "Aktiviert Waden und Venenpumpe.",
+    "schritte": ["Aufrecht stehen, bei Bedarf festhalten.", "Auf die Zehenspitzen hoch, kurz halten.", "Langsam ab, 15 Mal."],
+    "atmung": "Hoch ausatmen, ab einatmen.",
+    "vorsicht": "Bei unsicherem Stand festhalten; nicht bei Achillessehnenreizung.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "betont": ["beine"],
+    "phasen": [
+      {"text": "Stehen", "halten": 0.4, "pose": {}},
+      {"text": "Auf die Zehenspitzen", "halten": 0.8, "pose": {"fuss_l": 28, "fuss_r": 28}}
+    ],
+    "ablauf": [
+      {"runden": 15, "schritte": [[1, 0.8, 0.7], {"text": "Langsam absenken", "weg": 1.2, "halten": 0.3, "phase": 0}]}
+    ]
+  },
+  {
+    "id": "marschieren",
+    "name": "Auf der Stelle gehen",
+    "region": "Beine",
+    "haltung": "stehen",
+    "dauer": 60,
+    "ziel": "Regt Kreislauf und Durchblutung an.",
+    "schritte": ["Aufrecht stehen, Blick geradeaus.", "Knie abwechselnd anheben, Arme mitschwingen.", "1 Minute in zügigem Tempo."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Bei Herz-Kreislauf-Beschwerden langsamer gehen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "betont": ["beine"],
+    "phasen": [
+      {"text": "Ein Knie hoch", "halten": 0.1, "pose": {"os_r": 72, "us_r": -5, "oa_l": 40, "ua_l": 100, "oa_r": -35, "ua_r": 20}},
+      {"text": "Das andere Knie hoch", "halten": 0.1, "pose": {"os_l": 72, "us_l": -5, "oa_r": 40, "ua_r": 100, "oa_l": -35, "ua_l": 20}}
+    ],
+    "ablauf": [
+      {"runden": 60, "schritte": [[0, 0.45, 0.05], [1, 0.45, 0.05]], "zaehlen": []}
+    ]
+  },
+  {
+    "id": "beinstrecken",
+    "name": "Beine strecken im Sitzen",
+    "region": "Beine",
+    "haltung": "sitzen",
+    "dauer": 80,
+    "ziel": "Aktiviert die Oberschenkel und die Durchblutung.",
+    "schritte": ["Aufrecht sitzen, Hände locker auf den Oberschenkeln.", "Ein Bein strecken, Zehen anziehen, 3 Sekunden halten.", "8 Mal je Seite."],
+    "atmung": "Beim Strecken ausatmen.",
+    "vorsicht": "Bei Ischiasbeschwerden auslassen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "sitzen",
+    "betont": ["beine"],
+    "phasen": [
+      {"text": "Füße am Boden", "halten": 0.4, "pose": {}},
+      {"text": "Ein Bein strecken", "halten": 1.1, "pose": {"us_r": 80, "fuss_r": 165}},
+      {"text": "Absenken", "halten": 0.3, "pose": {}},
+      {"text": "Das andere Bein strecken", "halten": 1.1, "pose": {"us_l": 80, "fuss_l": 165}}
+    ],
+    "ablauf": [
+      {"runden": 8, "schritte": [[1, 1, 3], [2, 0.8, 0.2], [3, 1, 3], [0, 0.8, 0.2]]}
+    ]
+  },
+  {
+    "id": "aufstehen",
+    "name": "Aufstehen und hinsetzen",
+    "region": "Beine",
+    "haltung": "sitzen",
+    "dauer": 48,
+    "ziel": "Kräftigt die Beine und unterbricht das Sitzen.",
+    "schritte": ["An die Stuhlkante setzen, Füße hüftbreit.", "Ohne Schwung aufstehen, langsam wieder setzen.", "8 Mal wiederholen."],
+    "atmung": "Beim Aufstehen ausatmen.",
+    "vorsicht": "Rollen des Stuhls sichern; bei Schwindel abbrechen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "requisit": "stuhl",
+    "betont": ["beine"],
+    "phasen": [
+      {"text": "An der Kante sitzen", "halten": 0.5, "pose": {"os_l": 86, "os_r": 86, "becken_dx": -42, "oa_l": 45, "ua_l": 70, "oa_r": 45, "ua_r": 70}},
+      {"text": "Vorbeugen und abdrücken", "halten": 0.2, "pose": {"os_l": 60, "os_r": 60, "us_l": -14, "us_r": -14, "rumpf": 36, "kopf": -20, "becken_dx": -27, "oa_l": 45, "ua_l": 70, "oa_r": 45, "ua_r": 70}},
+      {"text": "Aufrecht stehen", "halten": 0.6, "pose": {"becken_dx": -3}}
+    ],
+    "ablauf": [
+      {"runden": 8, "schritte": [[1, 1, 0], [2, 1.2, 0.8], {"text": "Langsam hinsetzen", "weg": 1.2, "halten": 0, "phase": 1}, [0, 1, 0.8]]}
+    ]
+  },
+  {
+    "id": "wandliege",
+    "name": "Wandliegestütze",
+    "region": "Schultern",
+    "haltung": "stehen",
+    "dauer": 45,
+    "ziel": "Kräftigt Arme, Brust und Schultern.",
+    "schritte": ["Eine Armlänge vor die Wand stellen, Hände schulterbreit anlegen.", "Arme beugen, der Körper bleibt gerade.", "Zurückdrücken, 10 Mal."],
+    "atmung": "Beugen einatmen, drücken ausatmen.",
+    "vorsicht": "Rutschfester Stand; bei Handgelenks- oder Schulterschmerzen auslassen.",
+    "quelle": "",
+    "ansicht": "seite",
+    "basis": "stehen",
+    "requisit": "wand",
+    "versatz": 12,
+    "betont": ["arme"],
+    "phasen": [
+      {"text": "Arme gestreckt", "halten": 0.5, "pose": {"rumpf": 14, "os_l": -14, "us_l": -14, "os_r": -14, "us_r": -14, "fuss_l": 86, "fuss_r": 86, "oa_l": 92, "ua_l": 92, "oa_r": 92, "ua_r": 92}},
+      {"text": "Arme beugen", "halten": 0.7, "pose": {"rumpf": 23, "os_l": -23, "us_l": -23, "os_r": -23, "us_r": -23, "fuss_l": 75, "fuss_r": 75, "oa_l": 40, "ua_l": 142, "oa_r": 40, "ua_r": 142, "becken_dx": 12}}
+    ],
+    "ablauf": [
+      {"runden": 10, "schritte": [[1, 1.8, 0.4], {"text": "Zurückdrücken", "weg": 1.8, "halten": 0.5, "phase": 0}]}
+    ]
+  },
+  {
+    "id": "handgelenk",
+    "name": "Handgelenke dehnen",
+    "region": "Hände",
+    "haltung": "beides",
+    "dauer": 70,
+    "ziel": "Dehnt Unterarme und Handgelenke.",
+    "schritte": ["Arm strecken, mit der anderen Hand die Finger sanft zum Körper ziehen, 15 Sekunden.", "Dann die Hand nach unten beugen, 15 Sekunden.", "Seite wechseln."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Nur leichte Spannung; bei Kribbeln oder Sehnenscheidenreizung abbrechen.",
+    "quelle": "angelehnt an DGUV Regel 115-401, S. 74",
+    "ansicht": "handgelenk",
+    "phasen": [
+      {"text": "Arm strecken", "halten": 0.5, "pose": {}},
+      {"text": "Hand nach oben ziehen", "halten": 1.8, "pose": {"hand": 160, "helfer": 1}},
+      {"text": "Lösen", "halten": 0.4, "pose": {}},
+      {"text": "Hand nach unten beugen", "halten": 1.8, "pose": {"hand": 20, "helfer": 1}}
+    ],
+    "ablauf": [
+      {"runden": 1, "schritte": [[1, 1.5, 15], [2, 0.5, 0.5], [3, 1.5, 15], {"text": "Arm wechseln", "weg": 1, "halten": 1, "phase": 0}, {"text": "Andere Hand nach oben ziehen", "weg": 1.5, "halten": 15, "phase": 1}, [2, 0.5, 0.5], {"text": "Andere Hand nach unten beugen", "weg": 1.5, "halten": 15, "phase": 3}]}
+    ]
+  },
+  {
+    "id": "finger",
+    "name": "Greifen und spreizen",
+    "region": "Hände",
+    "haltung": "beides",
+    "dauer": 30,
+    "ziel": "Lockert Finger und fördert die Durchblutung.",
+    "schritte": ["Arme nach vorne strecken.", "Finger weit spreizen, dann zur Faust schließen.", "10 Mal, danach Hände ausschütteln."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Bei entzündeten Fingergelenken nur sanft bewegen.",
+    "quelle": "angelehnt an DGUV Regel 115-401, S. 74",
+    "ansicht": "hand",
+    "phasen": [
+      {"text": "Finger spreizen", "halten": 0.7, "pose": {"spreiz": 1}},
+      {"text": "Faust schließen", "halten": 0.7, "pose": {"faust": 1, "spreiz": 0}}
+    ],
+    "ablauf": [
+      {"runden": 10, "schritte": [[0, 0.6, 0.65], [1, 0.6, 0.65]]},
+      {"runden": 10, "schritte": [{"text": "Hände ausschütteln", "weg": 0.25, "halten": 0, "pose": {"dreh": 25}}, {"text": "Hände ausschütteln", "weg": 0.25, "halten": 0, "pose": {"dreh": -25}}], "zaehlen": []}
+    ]
+  },
+  {
+    "id": "augen",
+    "name": "In die Ferne schauen (20-20-20)",
+    "region": "Augen",
+    "haltung": "beides",
+    "dauer": 20,
+    "ziel": "Entspannt die Nahanpassung der Augen.",
+    "schritte": ["Blick vom Bildschirm lösen.", "20 Sekunden auf etwas mindestens 6 m Entferntes schauen.", "Dabei bewusst blinzeln."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Bei Augenschmerzen oder Sehstörungen augenärztlich abklären.",
+    "quelle": "Faustregel",
+    "ansicht": "augen",
+    "phasen": [
+      {"text": "Blick vom Bildschirm lösen", "halten": 0.8, "pose": {}},
+      {"text": "In die Ferne schauen", "halten": 1.8, "pose": {"fern": 1, "y": -0.4}},
+      {"text": "Blinzeln", "halten": 0.15, "pose": {"fern": 1, "lid": 0}}
+    ],
+    "ablauf": [
+      {"runden": 8, "schritte": [[1, 0.6, 1.7], [2, 0.1, 0.1]], "zaehlen": []}
+    ]
+  },
+  {
+    "id": "blick",
+    "name": "Blick wandern lassen",
+    "region": "Augen",
+    "haltung": "beides",
+    "dauer": 30,
+    "ziel": "Lockert die Augenmuskeln.",
+    "schritte": ["Kopf ruhig halten.", "Langsam nach links, rechts, oben und unten schauen.", "5 Runden, dann Augen kurz schließen."],
+    "atmung": "Ruhig und gleichmäßig weiteratmen.",
+    "vorsicht": "Bei Schwindel abbrechen.",
+    "quelle": "",
+    "ansicht": "augen",
+    "szene": false,
+    "phasen": [
+      {"text": "Zur einen Seite", "halten": 0.5, "pose": {"x": -1}},
+      {"text": "Nach oben", "halten": 0.5, "pose": {"y": -1}},
+      {"text": "Zur anderen Seite", "halten": 0.5, "pose": {"x": 1}},
+      {"text": "Nach unten", "halten": 0.5, "pose": {"y": 1}}
+    ],
+    "ablauf": [
+      {"runden": 5, "schritte": [[0, 0.7, 0.55], [2, 0.7, 0.55], [1, 0.7, 0.55], [3, 0.7, 0.55]]},
+      {"runden": 1, "schritte": [{"text": "Augen schließen", "weg": 0.5, "halten": 4.5, "pose": {"lid": 0}}]}
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {"text": "Stell den Tisch so hoch, dass Tastatur und Maus auf Ellenbogenhöhe liegen.", "quelle": "UC Berkeley", "platz": ["tisch"]},
+  {"text": "Zum Stehen liegt die Tischhöhe meist zwischen 95 und 125 cm.", "quelle": "DGUV Regel 115-401", "platz": ["tisch", "pult"]},
+  {"text": "Die Oberkante des Bildschirms liegt höchstens auf Augenhöhe.", "quelle": "BG BAU A 023", "platz": ["tisch", "pult"]},
+  {"text": "Verlagere dein Gewicht öfter von einem Bein auf das andere.", "quelle": "UC Berkeley"},
+  {"text": "Halte die Knie locker und drück sie nicht durch.", "quelle": "UC Berkeley"},
+  {"text": "Steh hüftbreit und belaste beide Beine gleichmäßig.", "quelle": "BGN Steharbeit"},
+  {"text": "Stell ab und zu einen Fuß erhöht ab, zum Beispiel auf einen Hocker.", "quelle": "BGN Steharbeit", "platz": ["tisch", "pult"]},
+  {"text": "Eine Antiermüdungsmatte entlastet die Gelenke. Achte auf abgeschrägte Kanten und rutschfesten Sitz.", "quelle": "BGN Arbeitsplatzmatten", "platz": ["tisch", "pult"]},
+  {"text": "Trag Schuhe mit stützendem Fußbett und flachem, breitem Absatz (2–4 cm).", "quelle": "BGN Steharbeit"},
+  {"text": "Wirst du müde oder sackst zusammen, setz dich wieder hin.", "quelle": "UC Berkeley", "platz": ["tisch", "pult"]},
+  {"text": "Es kommt auf den Wechsel an, nicht auf langes Stehen.", "quelle": "BAuA „Auf und nieder“"},
+  {"text": "Nutze die Stehzeit zum Telefonieren oder für die Post.", "quelle": "BG BAU A 023", "platz": ["pult", "sitz"]}
+]

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewegungspause – Bedienungsanleitung</title>
+<style>
+  :root { --gruen: #3f7f22; --text: #1f2933; --grau: #5b6670; --linie: #d8dee3; --flaeche: #f3f7f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: var(--text); background: #fff; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; border-bottom: 3px solid #65b53f; padding-bottom: 24px; }
+  header img { width: 190px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; }
+  h2 { font-size: 22px; margin: 44px 0 10px; color: var(--gruen); }
+  h3 { font-size: 17px; margin: 26px 0 6px; }
+  p { margin: 8px 0; }
+  .unter { color: var(--grau); margin: 4px 0 0; }
+  nav { background: var(--flaeche); border-radius: 8px; padding: 14px 22px; margin: 24px 0; columns: 2; }
+  nav a { display: block; }
+  a { color: #0b5cad; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--linie); }
+  th { background: var(--flaeche); }
+  figure { margin: 16px 0; }
+  figure img { max-width: 100%; border: 1px solid var(--linie); border-radius: 6px; }
+  figcaption { color: var(--grau); font-size: 14px; }
+  .kasten { background: #fff7e8; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  @media (max-width: 600px) { nav { columns: 1; } }
+  @media print {
+    body { font-size: 11pt; } main { max-width: none; padding: 0; }
+    h2, h3 { break-after: avoid; } figure, table, .kasten { break-inside: avoid; }
+    figure img { max-height: 11cm; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="nas-logo.png" alt="NAS – Neuweg Arbeitsschutzmedien und Seminare">
+  <div><h1>Bewegungspause</h1><p class="unter">Bedienungsanleitung, Version 2.6</p></div>
+</header>
+
+<nav>
+  <a href="#wozu">Wozu das Programm dient</a>
+  <a href="#start">Erste Schritte</a>
+  <a href="#pausen">Wenn eine Pause ansteht</a>
+  <a href="#widget">Tracker-Widget</a>
+  <a href="#aufstehen">Selbst aufgestanden</a>
+  <a href="#menue">Menü am grünen Symbol</a>
+  <a href="#einstellungen">Einstellungen</a>
+  <a href="#statistik">Tagesziel und Statistik</a>
+  <a href="#updates">Updates</a>
+  <a href="#fragen">Fragen und Probleme</a>
+  <a href="#gesundheit">Gesundheitshinweis</a>
+  <a href="#impressum">Impressum</a>
+</nav>
+
+<h2 id="wozu">Wozu das Programm dient</h2>
+<p>Wer am Bildschirm arbeitet, sitzt oft lange in derselben Haltung. Bewegungspause erinnert dich daran,
+regelmäßig aufzustehen, und zeigt kurze Übungen mit bewegten Grafiken.</p>
+<p>Ein Durchgang besteht aus drei Phasen: <strong>Sitzen → Stehen → Bewegen</strong>. Voreingestellt sind
+45, 10 und 5 Minuten. Entscheidend ist der Wechsel: Langes Stehen ist kein Ersatz für langes Sitzen.</p>
+<p>Die Arbeitsstättenverordnung (ArbStättV, Anhang 6.1) verlangt, Bildschirmarbeit regelmäßig durch
+andere Tätigkeiten oder Erholungszeiten zu unterbrechen. Die ASR A6 nennt etwa 5 Minuten Erholungszeit je
+Stunde als bewährt. Welche Werte belegt und welche eigene Festlegungen sind, steht im Programm unter
+<strong>Einstellungen → Info → Quellen im Detail</strong>.</p>
+
+<h2 id="start">Erste Schritte</h2>
+<ol>
+  <li>Lege <strong>Bewegungspause.exe</strong> in einen festen Ordner und öffne sie mit einem Doppelklick.
+      Der Start kann 10 bis 15 Sekunden dauern.</li>
+  <li>Meldet Windows „Der Computer wurde durch Windows geschützt“, liegt das daran, dass die Datei nicht
+      digital signiert ist. Wenn du der Herkunft vertraust, klicke auf <strong>Weitere Informationen → Trotzdem
+      ausführen</strong>.</li>
+  <li>Setze bei Bedarf das Häkchen für die tägliche Suche nach Updates und wähle, wie dein Arbeitsplatz ausgestattet
+      ist.</li>
+  <li>Danach öffnen sich die Einstellungen. Prüfe vor allem die <strong>Arbeitszeit</strong> unter „Allgemein“ und
+      klicke auf <strong>Speichern</strong>. Du kannst auch alles so lassen.</li>
+</ol>
+<figure><img src="start.png" alt="Begrüßung mit der Frage nach dem Arbeitsplatz">
+<figcaption>Begrüßung beim ersten Start</figcaption></figure>
+<table>
+  <tr><th>Arbeitsplatz</th><th>Was in der Stehpause vorgeschlagen wird</th></tr>
+  <tr><td>Höhenverstellbarer Tisch</td><td>Tisch hochfahren und im Stehen weiterarbeiten</td></tr>
+  <tr><td>Sitztisch und Stehtisch/Stehpult</td><td>an den Stehplatz wechseln, etwa zum Lesen oder Telefonieren</td></tr>
+  <tr><td>Nur Sitztisch</td><td>kurz aufstehen und ein paar Schritte gehen</td></tr>
+</table>
+
+<h2 id="pausen">Wenn eine Pause ansteht</h2>
+<p>Unten rechts erscheint ein Fenster.</p>
+<figure><img src="stehpause.png" alt="Fenster einer Stehpause mit Tipp, Übungsgrafik und Uhr">
+<figcaption>Stehpause mit Tipp und passender Übung</figcaption></figure>
+<table>
+  <tr><th>Knopf</th><th>Wirkung</th></tr>
+  <tr><td>Starten</td><td>Die Uhr läuft. Ab jetzt zählt die Zeit für die Statistik.</td></tr>
+  <tr><td>Später</td><td>erinnert in 5 Minuten noch einmal</td></tr>
+  <tr><td>Überspringen</td><td>lässt die Pause aus</td></tr>
+  <tr><td>Andere Übung</td><td>schlägt eine neue Übung vor</td></tr>
+  <tr><td>Verkleinern</td><td>zeigt beim Stehen nur noch Uhr und Knöpfe</td></tr>
+  <tr><td>Fertig</td><td>beendet die Pause und zählt sie als erledigt</td></tr>
+  <tr><td>Abbrechen</td><td>beendet die Pause, ohne sie als erledigt zu zählen</td></tr>
+</table>
+<p>Nach einer erledigten Stehpause folgt gleich die Bewegungsphase (nicht bei „Benutzerdefiniert“). Bist du nicht am Platz, schließt sich ein
+unbeantwortetes Fenster von selbst.</p>
+<figure><img src="uebung.png" alt="Fenster einer Übung mit Grafik, Schritten und Hinweisen">
+<figcaption>Übung mit Ziel, Schritten, Atmung und Vorsichtshinweis</figcaption></figure>
+
+<h3>Mitmachen im Takt</h3>
+<p>Nach „Starten“ hast du 3 Sekunden, um dich bereit zu machen. Danach macht die Figur die Übung genau im
+vorgesehenen Zeitablauf vor. Unter der Grafik steht, wie lange du noch halten sollst oder bei welcher Wiederholung du
+bist. Nach längerem Halten sagt dir ein leiser Ton, dass du wechseln kannst.</p>
+<p>In der Stehpause läuft die Übung einmal durch und bleibt dann stehen. Die Uhr zählt dort die Stehzeit.</p>
+
+<h2 id="widget">Tracker-Widget</h2>
+<figure><img src="widget.png" alt="Tracker-Widget mit Fortschrittsring">
+<figcaption>Das Widget zeigt die nächste Pause und deinen Tag</figcaption></figure>
+<ul>
+  <li><strong>Ring:</strong> Fortschritt zum Tagesziel. Blau ist Stehen, Orange ist Bewegen. Ohne Tagesziel steht
+      dort die Zahl der erledigten Pausen.</li>
+  <li><strong>Ich stehe auf:</strong> misst, wie lange du unterwegs bist, siehe <a href="#aufstehen">Selbst
+      aufgestanden</a>.</li>
+  <li><strong>Übung machen:</strong> öffnet sofort eine Übung. Passt sie nicht, klicke auf „Andere Übung“.</li>
+  <li><strong>Verschieben:</strong> mit gedrückter Maustaste ziehen. Das Widget merkt sich den Platz.</li>
+  <li><strong>Doppelklick:</strong> öffnet die Statistik.</li>
+  <li><strong>Rechtsklick:</strong> öffnet ein Menü mit Pausen, Einstellungen und „Widget ausblenden“.</li>
+  <li><strong>×:</strong> blendet es aus. Wieder einblenden: Rechtsklick auf das grüne Symbol → Tracker-Widget.</li>
+</ul>
+<p>Solange ein Pausenfenster offen ist, verschwindet das Widget.</p>
+
+<h2 id="aufstehen">Selbst aufgestanden</h2>
+<p>Du gehst zum Drucker, an den Schrank oder in die Pause? Klicke vorher im Widget auf <strong>Ich stehe auf</strong>.
+Das Programm misst die Zeit und erinnert dich solange nicht.</p>
+<p>Wenn du zurück bist, klicke auf <strong>Bin wieder da</strong>. Vergisst du das, ist das nicht schlimm: Warst du
+mindestens 30 Sekunden weg, erscheint die Auswahl von selbst, sobald du Maus oder Tastatur wieder benutzt.</p>
+<figure><img src="auswahl.png" alt="Auswahl, was man gemacht hat">
+<figcaption>Die gemessene Zeit ist eingetragen, du wählst nur noch aus</figcaption></figure>
+<table>
+  <tr><th>Auswahl</th><th>zählt als</th></tr>
+  <tr><td>Etwas geholt</td><td>Bewegen</td></tr>
+  <tr><td>Getränk geholt oder Toilette</td><td>Bewegen</td></tr>
+  <tr><td>Spaziergang oder Treppe</td><td>Bewegen</td></tr>
+  <tr><td>Gespräch oder Telefonat im Stehen</td><td>Stehen</td></tr>
+  <tr><td>Pause im Sitzen</td><td>Pause, nicht zum Tagesziel</td></tr>
+  <tr><td>Noch unterwegs</td><td>die Zeit läuft weiter</td></tr>
+  <tr><td>Nicht zählen</td><td>nichts wird eingetragen</td></tr>
+</table>
+<p>Warst du mindestens 2 Minuten weg, beginnt deine Sitzzeit von vorn.</p>
+
+<h2 id="menue">Menü am grünen Symbol</h2>
+<p>Das Symbol sitzt unten rechts neben der Uhr, eventuell hinter dem Pfeil <strong>^</strong>. Ein Linksklick öffnet
+die Einstellungen, ein Rechtsklick dieses Menü:</p>
+<table>
+  <tr><th>Menüpunkt</th><th>Wirkung</th></tr>
+  <tr><td>Ich stehe auf</td><td>misst, wie lange du unterwegs bist</td></tr>
+  <tr><td>Stehpause jetzt, Übung jetzt</td><td>startet sofort eine Pause</td></tr>
+  <tr><td>1 Stunde pausieren</td><td>keine Erinnerungen für eine Stunde, etwa in Besprechungen</td></tr>
+  <tr><td>Tagesstatistik</td><td>zeigt Sitzen, Stehen und Bewegen</td></tr>
+  <tr><td>Einstellungen</td><td>öffnet die Einstellungen</td></tr>
+  <tr><td>Tracker-Widget</td><td>blendet das Widget ein oder aus</td></tr>
+  <tr><td>Bedienungsanleitung</td><td>öffnet diese Anleitung</td></tr>
+  <tr><td>Beenden</td><td>beendet das Programm</td></tr>
+</table>
+
+<h2 id="einstellungen">Einstellungen</h2>
+<figure><img src="einstellungen.png" alt="Einstellungen, Reiter Rhythmus">
+<figcaption>Reiter „Rhythmus“</figcaption></figure>
+<h3>Rhythmus</h3>
+<table>
+  <tr><th>Voreinstellung</th><th>Sitzen</th><th>Stehen</th><th>Bewegen</th><th>Für wen</th></tr>
+  <tr><td>Empfohlen (ASR A6)</td><td>45 min</td><td>10 min</td><td>5 min</td><td>Standard</td></tr>
+  <tr><td>20-8-2</td><td>20 min</td><td>8 min</td><td>2 min</td><td>wer häufiger wechseln möchte</td></tr>
+  <tr><td>Einsteiger</td><td>55 → 45 min</td><td>3 → 10 min</td><td>2 → 5 min</td><td>langsame Steigerung über 4 Wochen</td></tr>
+  <tr><td>Benutzerdefiniert</td><td colspan="3">eigene Zeiten</td><td>wer es selbst festlegen will</td></tr>
+</table>
+<p>Die VBG rät strenger dazu, keine Haltung länger als 20 Minuten beizubehalten. Dem kommt 20-8-2 am nächsten.
+Weichen deine eigenen Zeiten stark ab, erscheint ein Hinweis. Speichern kannst du trotzdem.</p>
+<h3>Übungen</h3>
+<p>Hier schaltest du einzelne Übungen ein oder aus. Dahinter steht, ob sie im Sitzen oder Stehen gehen.</p>
+<h3>Allgemein</h3>
+<p>Arbeitszeit und Arbeitstage (nur dann erinnert das Programm), Autostart mit Windows und das Tracker-Widget.
+Unter „Abwesend“ stellst du ein, nach wie vielen Minuten ohne Maus und Tastatur die Sitzzeit neu beginnt.</p>
+
+<h2 id="statistik">Tagesziel und Statistik</h2>
+<p>Das Tagesziel beträgt 120 Minuten Stehen und Bewegen, bezogen auf 8 Stunden. Du kannst es ändern oder mit 0
+abschalten. Mit reinem Sitztisch gibt es kein Tagesziel.</p>
+<p>Liegst du bei „Empfohlen“ mindestens 10 Minuten zurück, kommt die nächste Stehpause schon nach 25 statt 45
+Minuten. Die Stehpausen selbst werden nicht länger.</p>
+<p>Die Statistik ist eine Schätzung, denn das Programm kann deine Haltung nicht messen. Stehen und Bewegen zählen,
+solange die Uhr einer Pause läuft, dazu kommen deine Gänge aus „Ich stehe auf“. Sitzen ist die übrige Zeit, in der du am PC arbeitest.</p>
+<p><strong>Datenschutz:</strong> Alle Daten bleiben auf deinem Rechner. Internet braucht das Programm nur
+für Updates, siehe <a href="#updates">Updates</a>.</p>
+
+<h2 id="updates">Updates</h2>
+<p>Wenn du es erlaubst, sucht das Programm einmal täglich bei GitHub nach einer neuen Version. Dabei wird deine
+IP-Adresse an GitHub übertragen, sonst nichts über dich. Ändern kannst du das unter Einstellungen → Allgemein.</p>
+<figure><img src="update.png" alt="Fenster mit einer neuen Version">
+<figcaption>Eine neue Version ist da (Beispiel)</figcaption></figure>
+<ul>
+  <li><strong>Aktualisieren:</strong> lädt die neue Version, prüft sie und startet das Programm neu. Einstellungen und
+      Statistik bleiben. Klappt etwas nicht, läuft die bisherige Version weiter.</li>
+  <li><strong>Später:</strong> fragt frühestens am nächsten Tag wieder.</li>
+  <li><strong>Diese Version auslassen:</strong> fragt erst bei der übernächsten Version wieder.</li>
+</ul>
+<p>Selbst suchen: Einstellungen → Info → <strong>Jetzt nach Updates suchen</strong>.</p>
+
+<h2 id="fragen">Fragen und Probleme</h2>
+<h3>Es kommt keine Erinnerung</h3>
+<p>Sieh im Widget oder im Menü am Symbol nach. Dort steht, ob das Programm pausiert oder ob du
+außerhalb der eingestellten Arbeitszeit bist. Nach 5 Minuten ohne Eingabe beginnt die Sitzzeit von vorn.</p>
+<h3>Ich finde das Symbol nicht</h3>
+<p>Klicke unten rechts auf den Pfeil <strong>^</strong>. Von dort kannst du das Symbol in die Taskleiste ziehen.</p>
+<h3>Das Programm startet nicht</h3>
+<p>Meldet es „läuft bereits“, ist es schon geöffnet. Für eine neue Version: Rechtsklick auf das grüne Symbol →
+Beenden, danach die neue Datei starten.</p>
+<h3>Eine Übung passt mir nicht</h3>
+<p>Klicke im Pausenfenster auf „Andere Übung“ oder schalte sie unter Einstellungen → Übungen dauerhaft aus.</p>
+<h3>Wie entferne ich das Programm?</h3>
+<p>Schalte „Mit Windows starten“ aus, öffne unter Einstellungen → Info den Datenordner und beende das Programm. Lösche
+dann die .exe und, wenn du auch Einstellungen und Statistik entfernen willst, den Datenordner.</p>
+
+<h2 id="gesundheit">Gesundheitshinweis</h2>
+<div class="kasten">Die Übungen sind allgemeine Vorschläge für gesunde Erwachsene und ersetzen keine ärztliche Beratung. Bei
+Schmerzen, Schwindel oder Unwohlsein sofort aufhören. Bei Erkrankungen, nach Operationen oder in der Schwangerschaft
+vorher ärztlich klären.</div>
+
+<h2 id="impressum">Impressum</h2>
+<p>Dipl.-Ing. Rüdiger Neuweg<br>NAS – Neuweg Arbeitsschutzmedien und Seminare<br>Hain-Gründauer Straße 16<br>63584 Gründau – Mittel-Gründau<br>Einzelunternehmen, Inhaber: Dipl.-Ing. Rüdiger Neuweg</p>
+<p>Telefon: 06058 / 91780-0<br>Telefax: 06058 / 91780-15<br>E-Mail: info@neuwegas.de</p>
+</main>
+</body>
+</html>
