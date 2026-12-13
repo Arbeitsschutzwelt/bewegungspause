@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.7
+
+- Gesprochene Anweisungen: Auf Wunsch sagt eine Stimme die Übung an, nennt die Schritte, zählt mit und meldet sich
+  vor dem Ende langer Haltezeiten. Einschalten unter Einstellungen → Übungen.
+- Updates: Der Probelauf der neuen Version wird einmal wiederholt, falls der Virenscanner den ersten Start blockiert.
+
 ## 2.6.1
 
 - Keine neuen Funktionen: Diese Version prüft, ob Updates über GitHub ankommen.

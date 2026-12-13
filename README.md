@@ -47,6 +47,9 @@ Menü, Linksklick die Einstellungen.
 | Tracker-Widget | blendet das kleine Fenster mit nächster Pause und Tagesziel ein oder aus |
 | Bedienungsanleitung | öffnet `anleitung/anleitung.html` im Browser |
 
+Auf Wunsch spricht die App die Übungen mit (Einstellungen → Übungen). Sie nutzt die deutsche Windows-Stimme oder,
+falls vorhanden, Aufnahmen aus dem Ordner `sprache` (siehe `sprache/LIESMICH.md`).
+
 ### Arbeitsplatz
 
 Beim ersten Start fragt die App nach dem Arbeitsplatz und öffnet danach die Einstellungen. Ändern lässt er sich unter Einstellungen → Rhythmus.

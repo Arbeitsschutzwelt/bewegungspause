@@ -11,7 +11,7 @@ make_icon().save(symbol, sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
 
 a = Analysis(
     ["bewegungspause.py"],
-    datas=[("daten", "daten"), ("anleitung", "anleitung"), ("QUELLEN.md", "."), ("LIZENZEN.md", "."), ("LICENSE", "."), ("lizenzen", "lizenzen")],
+    datas=[("daten", "daten"), ("anleitung", "anleitung"), ("QUELLEN.md", "."), ("LIZENZEN.md", "."), ("LICENSE", "."), ("lizenzen", "lizenzen"), ("sprache", "sprache")],
     hiddenimports=["pystray._win32", "PIL._tkinter_finder"],
     excludes=["numpy", "pytest"],
 )

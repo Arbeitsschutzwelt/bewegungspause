@@ -307,7 +307,7 @@ def zeitplan(u):
             raise ValueError("„runden“ muss eine ganze Zahl von 1 bis 200 sein")
         zaehlen = block.get("zaehlen", [0])
         gesamt, zahl = runden * len(zaehlen), 0
-        for _ in range(runden):
+        for runde in range(runden):
             for i, st in enumerate(schritte):
                 if isinstance(st, list):
                     st = dict(zip(("phase", "weg", "halten"), st))
@@ -321,7 +321,7 @@ def zeitplan(u):
                 zahl += i in zaehlen
                 plan.append({"ab": t, "weg": weg, "halten": halten, "bis": t + weg + halten, "von": vorher,
                              "nach": nach, "text": st.get("text", phasen[n].get("text", "")),
-                             "zahl": zahl, "gesamt": gesamt})
+                             "zahl": zahl, "gesamt": gesamt, "start": runde == 0 and i == 0})
                 t, vorher = t + weg + halten, nach
     if abs(t - u["dauer"]) > .01:
         raise ValueError(f"„ablauf“ dauert {t:g} s, „dauer“ ist aber {u['dauer']} s")

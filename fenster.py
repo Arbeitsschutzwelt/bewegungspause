@@ -11,6 +11,7 @@ from tkinter import ttk
 from PIL import ImageTk
 
 import figur
+from sprache import FERTIG, LANG, NOCH, RESTZEIT, ansage, sprechtext, stimme
 from konfig import APP, lies_json, ressource
 from uebungen import HALTUNG
 
@@ -122,6 +123,7 @@ class Hinweis:
         self.laeuft = self.fertig = False
         self.secs, self.job, self.u = 0, None, None
         self.plan = self.beginn = self.letzter = self.schritt = None
+        self.gesagt, self.noch = set(), None
         self.ist_klein = False
         w = self.w = tk.Toplevel(app.root)
         w.title(APP)
@@ -269,7 +271,14 @@ class Hinweis:
         vorlauf = VORLAUF if self.plan else 0
         self.beginn = self.letzter + (vorlauf if self.kind == "ex" else 0)
         self.uebung_ab = self.letzter + vorlauf
+        self.gesagt, self.noch = set(), None
+        if self.plan:
+            self.sage(sprechtext(self.u["name"]))
         self.countdown()
+
+    def sage(self, text):
+        """Spricht, wenn eingeschaltet. True, wenn etwas zu hören ist."""
+        return bool(text) and self.app.cfg["sprechen"] and stimme.sprich(text)
 
     def knopf_lauf(self, klein=False):
         spec = [("Fertig", lambda: self.app.finish(self.kind, "done"))]
@@ -295,7 +304,13 @@ class Hinweis:
             t = jetzt - self.uebung_ab
             neu = self.anim.stelle(self.u, self.plan, t)
             alt, self.schritt = self.schritt, neu if t >= 0 else None
-            if alt and neu is not alt and alt["halten"] >= TON_AB:
+            gesprochen = False
+            if self.schritt and neu is not alt:
+                gesprochen = self.sage(ansage(alt, neu, self.gesagt))
+            elif self.schritt and neu["halten"] >= LANG and neu["bis"] - t <= RESTZEIT and self.noch is not neu:
+                self.noch = neu
+                self.sage(NOCH)
+            if alt and neu is not alt and alt["halten"] >= TON_AB and not gesprochen:
                 leiser_ton()
         if self.secs <= 0:
             self.job = None
@@ -311,13 +326,15 @@ class Hinweis:
         if self.kette <= 0:
             self.ende()
             return
-        beep()
+        if not self.app.cfg["sprechen"]:
+            beep()
         self.andere()
         self.beginne()
 
     def ende(self):
         self.laeuft, self.fertig, self.kette = False, True, 0
-        beep()
+        if not (self.plan and self.sage(FERTIG)):
+            beep()
         if self.kind == "stand" and self.app.folgt_bewegung():
             self.app.finish("stand", "done")
             return
@@ -337,6 +354,7 @@ class Hinweis:
         self.app.finish(self.kind, "done" if self.fertig else "snooze")
 
     def zerstoeren(self):
+        stimme.stopp()
         if self.job:
             self.w.after_cancel(self.job)
             self.job = None

@@ -464,3 +464,62 @@ def test_update_nur_mit_zustimmung():
 def test_selbsttest_prueft_version():
     import bewegungspause
     assert bewegungspause.selbsttest(konfig.VERSION) == 0 and bewegungspause.selbsttest("0.1") == 1
+
+
+# ----- Sprache -----
+import sprache
+
+
+def test_sprache_dateinamen_und_saetze():
+    assert sprache.dateiname("Hände nach hinten, Brust öffnen!") == "haende-nach-hinten-brust-oeffnen.wav"
+    assert sprache.sprechtext("In die Ferne schauen (20-20-20)") == "In die Ferne schauen"
+    s = sprache.saetze(ALLE.values())
+    assert len(s) == len(set(s)) and sprache.NOCH in s and "2" in s and sprache.FERTIG in s
+    assert not any("(" in x for x in s)
+
+
+def test_sprache_ansage():
+    def schritt(text, dauer, zahl=0, gesamt=0, start=False):
+        return {"text": text, "weg": 0, "halten": dauer, "zahl": zahl, "gesamt": gesamt, "start": start}
+    g = set()
+    a = schritt("Rund machen", 2.5, 1, 8, True)
+    b = schritt("Aufrichten", 2.5, 1, 8)
+    kurz = schritt("Mitte", 0.5, 1, 8)
+    assert sprache.ansage(None, a, g) == "Rund machen" and sprache.ansage(a, b, g) == "Aufrichten"
+    assert sprache.ansage(b, kurz, g) is None                         # zu kurz und nicht am Anfang
+    assert sprache.ansage(kurz, schritt("Rund machen", 2.5, 2, 8), g) == "2"
+    assert sprache.ansage(a, b, g) == "Aufrichten"                    # lang genug für jede Runde
+    assert sprache.ansage(b, schritt("Faust", 1, 2, 8), g) is None
+    assert sprache.ansage(b, schritt("Faust", 1, 2, 8, True), g) == "Faust"
+
+
+def test_sprache_aufnahme_geht_vor(tmp_path, monkeypatch):
+    monkeypatch.setattr(sprache, "DATEN_DIR", str(tmp_path))
+    assert sprache.aufnahme("Mitte") is None
+    (tmp_path / "sprache").mkdir()
+    (tmp_path / "sprache" / "mitte.wav").write_bytes(b"RIFF")
+    assert sprache.aufnahme("Mitte") == str(tmp_path / "sprache" / "mitte.wav")
+
+
+def test_sprache_nur_wenn_eingeschaltet(monkeypatch):
+    import fenster
+    gesagt = []
+    monkeypatch.setattr(fenster.stimme, "sprich", lambda t: gesagt.append(t) or True)
+    h = fenster.Hinweis.__new__(fenster.Hinweis)
+    h.app, _ = app_attrappe(sprechen=False)
+    assert not h.sage("Mitte") and not gesagt
+    h.app.cfg["sprechen"] = True
+    assert h.sage("Mitte") and gesagt == ["Mitte"] and not h.sage(None)
+
+
+def test_probelauf_versucht_zweimal(monkeypatch, tmp_path):
+    datei = tmp_path / "neu.exe"
+    datei.write_bytes(b"x")
+    ergebnisse = [1, 0]
+    monkeypatch.setattr(akt.subprocess, "run", lambda *a, **k: type("R", (), {"returncode": ergebnisse.pop(0)}))
+    akt.probelauf(str(datei), "9.1", pause=0)
+    assert datei.exists() and not ergebnisse
+    ergebnisse[:] = [1, 1]
+    with pytest.raises(akt.UpdateFehler):
+        akt.probelauf(str(datei), "9.1", pause=0)
+    assert not datei.exists()

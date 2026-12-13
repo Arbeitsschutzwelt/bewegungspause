@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import tkinter as tk
 import urllib.error
 import urllib.request
@@ -132,14 +133,18 @@ def umgebung():
     return {**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"}
 
 
-def probelauf(datei, version):
-    try:
-        ok = subprocess.run([datei, "--selbsttest", version], env=umgebung(), timeout=120).returncode == 0
-    except (OSError, subprocess.SubprocessError):
-        ok = False
-    if not ok:
-        loesche(datei)
-        raise UpdateFehler("Die neue Version startet auf diesem Rechner nicht.")
+def probelauf(datei, version, versuche=2, pause=5):
+    """Zweiter Versuch, weil der Virenscanner eine frisch geladene Datei beim ersten Start blockieren kann."""
+    for n in range(versuche):
+        try:
+            if subprocess.run([datei, "--selbsttest", version], env=umgebung(), timeout=120).returncode == 0:
+                return
+        except (OSError, subprocess.SubprocessError):
+            pass
+        if n + 1 < versuche:
+            time.sleep(pause)
+    loesche(datei)
+    raise UpdateFehler("Die neue Version startet auf diesem Rechner nicht.")
 
 
 def tausche(starte=subprocess.Popen, exe=None):

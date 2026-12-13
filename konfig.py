@@ -5,7 +5,7 @@ import os
 import sys
 
 APP = "Bewegungspause"
-VERSION = "2.6.1"
+VERSION = "2.7"
 IS_WIN = os.name == "nt"
 # BEWEGUNGSPAUSE_DATEN lenkt den Datenordner um (Tests)
 TEST_DIR = os.environ.get("BEWEGUNGSPAUSE_DATEN")
@@ -23,6 +23,7 @@ DEFAULTS = {
     "arbeitsplatz": "",          # leer = noch nicht gefragt, gilt dann wie "tisch"
     "tagesziel": 120, "nachholen": True,
     "widget": True, "widget_pos": [],
+    "sprechen": False,           # Anweisungen zu den Übungen sprechen
     "updates": "",               # "ja"/"nein", leer = noch nicht gefragt
     "updates_zuletzt": "", "updates_aus": "",
     "stand_on": True, "stand_interval": 45, "stand_duration": 10, "stand_max": 0, "stand_exercise": True,

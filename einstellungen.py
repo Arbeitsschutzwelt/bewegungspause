@@ -9,6 +9,8 @@ from tkinter import messagebox, ttk
 
 from PIL import Image, ImageTk
 
+import sprache
+
 from konfig import (APP, ARBEITSPLATZ, DATEN_DIR, EINSTEIGER, GESUNDHEIT, GRENZEN, IMPRESSUM, IS_WIN, PROFILE, QUELLEN,
                     TATEN, VERSION, hinweise, parse_hm, ressource, rhythmus, save_cfg)
 from statistik import Statistik
@@ -304,6 +306,18 @@ class Einstellungen:
         self.hinweis.config(text="\n".join("ⓘ " + x for x in h))
 
     def tab_uebungen(self, t):
+        sf = ttk.Frame(t)
+        sf.pack(anchor="w")
+        self.v["sprechen"] = tk.BooleanVar(value=self.c["sprechen"])
+        hat = sprache.deutsche_stimme() or os.path.isdir(os.path.join(DATEN_DIR, sprache.ORDNER))
+        ttk.Checkbutton(sf, text="Anweisungen während der Übung sprechen", variable=self.v["sprechen"],
+                        state="normal" if hat else "disabled").pack(side="left")
+        ttk.Button(sf, text="Probe", command=self.sprechprobe).pack(side="left", padx=10)
+        if not hat:
+            self.absatz(t, text="Dafür fehlt eine deutsche Windows-Stimme. Sie lässt sich unter Windows-Einstellungen → "
+                                "Zeit und Sprache → Sprache & Region → Deutsch → Sprachoptionen nachinstallieren.").pack(
+                anchor="w", pady=(4, 0))
+        ttk.Separator(t).pack(fill="x", pady=12)
         ttk.Label(t, text="Diese Übungen vorschlagen:", font=("Segoe UI", 9, "bold")).pack(anchor="w")
         self.exv = {}
         gitter = ttk.Frame(t)
@@ -447,6 +461,10 @@ class Einstellungen:
         txt.insert("1.0", inhalt)
         txt.config(state="disabled")
 
+    def sprechprobe(self):
+        if not sprache.stimme.sprich("Kopf langsam zur Schulter neigen und halten"):
+            messagebox.showinfo(APP, "Es ist keine deutsche Stimme verfügbar.", parent=self.fenster)
+
     @staticmethod
     def lizenztexte():
         ziel = os.path.join(DATEN_DIR, "lizenzen")
@@ -481,7 +499,7 @@ class Einstellungen:
         except ValueError:
             messagebox.showerror(APP, "Bitte gültige Uhrzeiten eingeben (HH:MM, Beginn vor Ende).", parent=w)
             return
-        for k in ("stand_on", "ex_on", "stand_exercise", "nachholen", "autostart", "widget"):
+        for k in ("stand_on", "ex_on", "stand_exercise", "nachholen", "autostart", "widget", "sprechen"):
             new[k] = v[k].get()
         new["work_start"], new["work_end"] = f"{s:%H:%M}", f"{e:%H:%M}"
         new["work_days"] = [i for i, x in enumerate(self.dayv) if x.get()]
