@@ -131,7 +131,7 @@ def test_unbeantwortetes_fenster_schliesst_bei_abwesenheit(monkeypatch):
     app.uebungen, app.ticks, app.letzter_tick, app.paused_until, app.next = ALLE, 0, None, None, {}
     app.stat = Statistik(os.path.join(konfig.DATEN_DIR, "x.json"))
     zu = []
-    app.gang = None
+    app.gang = app.stehen_seit = None
     app.popup = types.SimpleNamespace(laeuft=False, fertig=False, kind="stand", zerstoeren=lambda: zu.append(1))
     monkeypatch.setattr(b, "idle_seconds", lambda: 10)
     app.check()
@@ -184,7 +184,8 @@ def app_attrappe(**cfg):
     from bewegungspause import App
     a = App.__new__(App)
     a.cfg = {**konfig.load_cfg(ALLE), "work_days": list(range(7)), "work_start": "00:00", "work_end": "23:59", **cfg}
-    a.gang = None
+    a.gang = a.stehen_seit = a.steh_hinweis = a.steh_fenster = None
+    a.nach_stehpause = False
     a.uebungen, a.paused_until, a.next, a.schritt = ALLE, None, {}, "stand"
     tag = {"sitzen": 0, "stehen": 0, "bewegen": 0, "stand": 0, "ex": 0}
     a.stat = SimpleNamespace(tag=lambda: tag)
@@ -523,3 +524,48 @@ def test_probelauf_versucht_zweimal(monkeypatch, tmp_path):
     with pytest.raises(akt.UpdateFehler):
         akt.probelauf(str(datei), "9.1", pause=0)
     assert not datei.exists()
+
+
+# ----- Haltung und Arbeiten im Stehen -----
+def test_uebung_passt_zur_haltung():
+    a, _ = app_attrappe()
+    haltung = lambda: {ALLE[k]["haltung"] for k in a.uebungs_pool()}
+    assert a.haltung() == "sitzen" and haltung() == {"sitzen", "beides"}
+    a.nach_stehpause = True
+    assert haltung() == {"stehen", "beides"}
+    a.nach_stehpause, a.stehen_seit = False, dt.datetime.now()
+    assert haltung() == {"stehen", "beides"}
+    a.cfg["exercises"] = {k: ALLE[k]["haltung"] == "sitzen" for k in ALLE}   # keine passt: alle eingeschalteten
+    assert haltung() == {"sitzen"}
+
+
+def test_im_stehen_arbeiten(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import widget
+    a, _ = app_attrappe()
+    a.stat, a.popup, a.icon = Statistik(str(tmp_path / "s.json")), None, SimpleNamespace(update_menu=lambda: 0)
+    t0 = dt.datetime.combine(dt.date.today(), dt.time(10))
+    a.jetzt = lambda: t0
+    a.is_paused = lambda: False
+    gezeigt = []
+    a.zeige_steh_hinweis = gezeigt.append
+    a.reset_timers(t0 - dt.timedelta(minutes=30))
+    a.stehen_umschalten()
+    assert a.stehen_seit == t0 and widget.zeilen(a, t0 + dt.timedelta(minutes=7))[0] == "Im Stehen seit 7 min"
+    a.letzter_tick = t0
+    a.zaehle_zeit(t0 + dt.timedelta(seconds=3), False)
+    assert a.stat.tag()["stehen"] == 3 and a.stat.tag()["sitzen"] == 0
+    import bewegungspause
+    monkeypatch.setattr(bewegungspause, "idle_seconds", lambda: 0)
+    a.ticks, a.letzter_tick = 1, None
+    a.steh_hinweis = dt.datetime.now() + dt.timedelta(minutes=10)
+    a.check()                                                   # noch keine 20 min
+    a.steh_hinweis = dt.datetime.now() - dt.timedelta(seconds=1)
+    a.check()
+    assert len(gezeigt) == 1
+    a.jetzt = lambda: t0 + dt.timedelta(minutes=25)
+    a.stehen_umschalten()                                       # „Ich setze mich wieder“
+    assert a.stehen_seit is None and a.next["zyklus"] == t0 + dt.timedelta(minutes=25 + 45)
+    a.stehen_umschalten()
+    a.gang_umschalten()                                         # Platz verlassen beendet das Stehen
+    assert a.stehen_seit is None and a.gang

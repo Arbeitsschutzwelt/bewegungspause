@@ -6,7 +6,7 @@ import queue
 import sys
 import time
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, ttk
 
 import pystray
 from PIL import Image, ImageDraw, ImageTk
@@ -15,10 +15,12 @@ import aktualisierung
 import aufstehen
 import einstellungen
 import uebungen
-from fenster import Hinweis
+from fenster import Hinweis, beep
 from konfig import APP, CFG_FILE, IS_WIN, TEST_DIR, VERSION, load_cfg, mins, parse_hm, rhythmus, save_cfg, sitzdauer
 from statistik import Statistik
 from widget import Widget
+
+STEHEN_MAX = 20     # Minuten; VBG: keine Haltung länger als 20 min
 
 
 class LASTINPUTINFO(ctypes.Structure):
@@ -102,6 +104,9 @@ class App:
         self.widget = None
         self.update = aktualisierung.Aktualisierung(self)
         self.gang = None             # läuft, während man vom Platz weg ist
+        self.stehen_seit = None      # „Ich arbeite im Stehen“
+        self.steh_hinweis, self.steh_fenster = None, None
+        self.nach_stehpause = False  # Übung direkt nach einer Stehpause: man steht noch
         self.last_ex = None
         self.next = {}
         self.schritt = "stand"       # nächster Schritt im Rhythmus der Voreinstellung
@@ -126,7 +131,9 @@ class App:
         return pystray.Menu(
             M(lambda item: self.status_text(), lambda icon, item: None, enabled=False),
             pystray.Menu.SEPARATOR,
-            M(lambda item: "Bin wieder da" if self.gang else "Ich stehe auf", post(self.gang_umschalten)),
+            M(lambda item: "Bin wieder da" if self.gang else "Ich verlasse den Arbeitsplatz", post(self.gang_umschalten)),
+            M(lambda item: "Ich setze mich wieder" if self.stehen_seit else "Ich arbeite im Stehen",
+              post(self.stehen_umschalten), visible=lambda item: not self.gang),
             M("Stehpause jetzt", post(lambda: self.show("stand"))),
             M("Übung jetzt", post(lambda: self.show("ex"))),
             M(lambda item: "Fortsetzen" if self.is_paused() else "1 Stunde pausieren", post(self.toggle_pause)),
@@ -141,6 +148,8 @@ class App:
     def status_text(self):
         if self.gang:
             return f"Unterwegs seit {self.gang.start:%H:%M}"
+        if self.stehen_seit:
+            return f"Im Stehen seit {self.stehen_seit:%H:%M}"
         if self.is_paused():
             return f"Pausiert bis {self.paused_until:%H:%M}"
         if not self.in_work_time():
@@ -232,6 +241,13 @@ class App:
         return [k for k, on in self.cfg["exercises"].items()
                 if on and (not haltung or self.uebungen[k]["haltung"] in (haltung, "beides"))]
 
+    def haltung(self):
+        return "stehen" if self.stehen_seit or self.nach_stehpause else "sitzen"
+
+    def uebungs_pool(self):
+        """Übungen für die jetzige Haltung; passt keine, alle eingeschalteten."""
+        return self.passende_uebungen(self.haltung()) or self.passende_uebungen()
+
     def enabled(self, kind):
         if kind == "ex":
             return self.cfg["ex_on"] and bool(self.passende_uebungen())
@@ -243,7 +259,7 @@ class App:
 
     def reset_timers(self, now):
         r = self.rhythmus()
-        self.schritt = "stand"
+        self.schritt, self.nach_stehpause = "stand", False
         self.next["zyklus"] = now + mins(self.sitzdauer() if r else 0)
         self.next["stand"] = now + mins(self.cfg["stand_interval"])
         self.next["ex"] = now + mins(self.cfg["ex_interval"])
@@ -279,7 +295,7 @@ class App:
         if self.popup and self.popup.laeuft:
             self.stat.zeit("stehen" if self.popup.kind == "stand" else "bewegen", sek)
         elif not abwesend and not self.is_paused() and self.in_work_time():
-            self.stat.zeit("sitzen", sek)
+            self.stat.zeit("stehen" if self.stehen_seit else "sitzen", sek)
 
     def check(self):
         now = dt.datetime.now()
@@ -294,6 +310,8 @@ class App:
         if self.gang:
             self.gang.pruefe(now, leerlauf)
             return
+        if self.stehen_seit and self.stehen_seit.date() != now.date():
+            self.stehen_seit = None   # über Nacht vergessen
         if self.popup:
             # Unbeantwortet und niemand da: Fenster schließen, sonst blockiert es alle weiteren Erinnerungen
             if abwesend and not self.popup.laeuft and not self.popup.fertig:
@@ -302,6 +320,10 @@ class App:
             return
         if self.is_paused() or not self.in_work_time() or abwesend:
             self.reset_timers(now)  # Abwesenheit/Pause zählt als Unterbrechung → Timer neu
+            return
+        if self.stehen_seit:      # wer im Stehen arbeitet, bekommt keine Pausen, nur den Hinweis
+            if now >= self.steh_hinweis and not self.steh_fenster:
+                self.zeige_steh_hinweis(now)
             return
         r = self.rhythmus()
         if r:
@@ -316,7 +338,7 @@ class App:
 
     # ----- Erinnerungsfenster -----
     def gang_umschalten(self):
-        """„Ich stehe auf“ und „Bin wieder da“."""
+        """„Ich verlasse den Arbeitsplatz“ und „Bin wieder da“."""
         if self.gang:
             self.gang.frage(self.jetzt())
             return
@@ -325,8 +347,57 @@ class App:
                 self.popup.w.lift()
                 return
             self.schliesse_popup()
+        self.schliesse_steh_hinweis()
+        self.stehen_seit = None    # die Zeit im Stehen ist schon gezählt
         self.gang = aufstehen.Aufstehen(self, self.jetzt())
         self.icon.update_menu()
+
+    def stehen_umschalten(self):
+        """„Ich arbeite im Stehen“ und „Ich setze mich wieder“."""
+        if self.gang:
+            return
+        now = self.jetzt()
+        if self.stehen_seit:
+            self.hinsetzen()
+            return
+        if self.popup and not self.popup.laeuft:
+            self.schliesse_popup()
+        self.stehen_seit, self.steh_hinweis = now, now + mins(STEHEN_MAX)
+        self.icon.update_menu()
+
+    def hinsetzen(self):
+        self.schliesse_steh_hinweis()
+        self.stehen_seit = None
+        self.reset_timers(self.jetzt())   # die Sitzzeit beginnt von vorn
+        self.icon.update_menu()
+
+    def zeige_steh_hinweis(self, now):
+        w = self.steh_fenster = tk.Toplevel(self.root)
+        w.title(APP)
+        w.resizable(False, False)
+        w.attributes("-topmost", True)
+
+        def later():
+            self.schliesse_steh_hinweis()
+            self.steh_hinweis = self.jetzt() + mins(self.cfg["snooze"])
+        w.protocol("WM_DELETE_WINDOW", later)
+        f = ttk.Frame(w, padding=20)
+        f.pack()
+        m = int((now - self.stehen_seit).total_seconds() // 60)
+        ttk.Label(f, text=f"Du stehst seit {m} Minuten", font=("Segoe UI", 16, "bold")).pack(anchor="w")
+        ttk.Label(f, text=f"Die VBG empfiehlt, keine Haltung länger als {STEHEN_MAX} Minuten beizubehalten.\n"
+                          "Setz dich wieder oder geh ein paar Schritte.", justify="left").pack(anchor="w", pady=(6, 14))
+        ttk.Button(f, text="Ich setze mich wieder", command=self.hinsetzen).pack(side="left")
+        ttk.Button(f, text=f"Noch stehen bleiben ({self.cfg['snooze']} min)", command=later).pack(side="left", padx=6)
+        w.update_idletasks()
+        w.geometry(f"+{max(0, w.winfo_screenwidth() - w.winfo_reqwidth() - 30)}"
+                   f"+{max(0, w.winfo_screenheight() - w.winfo_reqheight() - 90)}")
+        beep()
+
+    def schliesse_steh_hinweis(self):
+        if self.steh_fenster:
+            self.steh_fenster.destroy()
+            self.steh_fenster = None
 
     def gang_fertig(self, tat, sekunden):
         self.gang = None
@@ -365,8 +436,10 @@ class App:
                 self.schritt, self.next["zyklus"] = kind, now + mins(self.cfg["snooze"])
             elif kind == "stand" and result == "done" and self.enabled("ex"):
                 self.schritt, self.next["zyklus"] = "ex", now   # direkt weiter mit Bewegen
+                self.nach_stehpause = True
             else:
                 self.schritt, self.next["zyklus"] = "stand", now + mins(self.sitzdauer())
+                self.nach_stehpause = False
         else:
             if result == "snooze":
                 self.next[kind] = now + mins(self.cfg["snooze"])

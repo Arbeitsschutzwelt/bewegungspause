@@ -19,6 +19,8 @@ def zeilen(app, now):
     if app.gang:
         m = app.gang.minuten(now)
         oben = f"Unterwegs seit {m} min" if m else "Unterwegs"
+    elif app.stehen_seit:
+        oben = f"Im Stehen seit {int((now - app.stehen_seit).total_seconds() // 60)} min"
     elif app.is_paused():
         oben = f"Pausiert bis {app.paused_until:%H:%M}"
     elif not app.in_work_time():
@@ -92,15 +94,17 @@ class Widget:
             self.labels.append(x)
         leiste = tk.Frame(f, bg=GRUND)
         leiste.grid(row=3, column=1, sticky="we", pady=(6, 0))
+        leiste.columnconfigure(0, weight=1)
 
         def knopf(text, fn):
             return tk.Button(leiste, text=text, font=("Segoe UI", 9, "bold"), bg="#e8f3ec", fg="#1d5c3f",
                              activebackground="#d3e8db", relief="flat", bd=0, padx=4, pady=3, cursor="hand2", command=fn)
 
-        self.knopf = knopf("", app.gang_umschalten)
-        self.knopf.pack(side="left", fill="x", expand=True)
         self.uebung = knopf("Übung machen", lambda: app.show("ex"))
-        self.uebung.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        self.knopf = knopf("", app.gang_umschalten)
+        self.stehen = knopf("", app.stehen_umschalten)
+        for i, k in enumerate((self.uebung, self.knopf, self.stehen)):
+            k.grid(row=i, column=0, sticky="we", pady=(0 if i == 0 else 4, 0))
         for x in (f, self.ring, *self.labels):
             x.bind("<Button-1>", self.greifen)
             x.bind("<B1-Motion>", self.ziehen)
@@ -134,12 +138,15 @@ class Widget:
         tag, ziel = app.stat.tag(), app.tagesziel()
         st, be = anteile(tag, ziel)
         mitte = f"{int((st + be) * 100)} %" if ziel else str(tag["stand"] + tag["ex"])
-        self.knopf.config(text="✓ Bin wieder da" if app.gang else "↑ Ich stehe auf",
-                          bg="#e07b1f" if app.gang else "#e8f3ec", fg="#1f2933" if app.gang else "#1d5c3f")
-        if app.gang:  # unterwegs gibt es nur die Rückkehr
-            self.uebung.pack_forget()
-        elif not self.uebung.winfo_manager():
-            self.uebung.pack(side="left", fill="x", expand=True, padx=(6, 0))
+        for k, an, text in ((self.knopf, app.gang, "✓ Bin wieder da" if app.gang else "→ Ich verlasse den Arbeitsplatz"),
+                            (self.stehen, app.stehen_seit,
+                             "↓ Ich setze mich wieder" if app.stehen_seit else "↑ Ich arbeite im Stehen")):
+            k.config(text=text, bg="#e07b1f" if an else "#e8f3ec", fg="#1f2933" if an else "#1d5c3f")
+        for k in (self.uebung, self.stehen):  # unterwegs gibt es nur die Rückkehr
+            if app.gang and k.winfo_manager():
+                k.grid_remove()
+            elif not app.gang and not k.winfo_manager():
+                k.grid()
         neu = (*zeilen(app, app.jetzt()), mitte, round(st, 2), round(be, 2))
         if neu == self.alt:
             return
@@ -168,7 +175,9 @@ class Widget:
     def menue(self, e):
         app = self.app
         m = tk.Menu(self.w, tearoff=False)
-        for eintrag in (("Bin wieder da" if app.gang else "Ich stehe auf", app.gang_umschalten),
+        for eintrag in (("Bin wieder da" if app.gang else "Ich verlasse den Arbeitsplatz", app.gang_umschalten),
+                        False if app.gang else ("Ich setze mich wieder" if app.stehen_seit else "Ich arbeite im Stehen",
+                                               app.stehen_umschalten),
                         ("Stehpause jetzt", lambda: app.show("stand")), ("Übung jetzt", lambda: app.show("ex")),
                         ("Fortsetzen" if app.is_paused() else "1 Stunde pausieren", app.toggle_pause), None,
                         ("Tagesstatistik", lambda: einstellungen.oeffnen(app, "statistik")),
@@ -176,7 +185,7 @@ class Widget:
                         ("Widget ausblenden", app.widget_umschalten)):
             if eintrag:
                 m.add_command(label=eintrag[0], command=eintrag[1])
-            else:
+            elif eintrag is None:
                 m.add_separator()
         try:
             m.tk_popup(e.x_root, e.y_root)

@@ -197,7 +197,7 @@ class Hinweis:
 
     # ----- Inhalt -----
     def waehle(self):
-        pool = self.app.passende_uebungen("stehen" if self.kind == "stand" else None)
+        pool = self.app.uebungs_pool()
         rest = [k for k in pool if k != self.app.last_ex] or pool
         if not rest:
             return None
@@ -218,16 +218,11 @@ class Hinweis:
             tipp = f"\n\nTipp: {t['text']}\n(Quelle: {t['quelle']})" if t else ""
             self.text.config(text=text.format(d=d) + tipp)
             self.secs = d * 60
-            self.u = self.waehle() if app.cfg["stand_exercise"] else None
-            if self.u:
-                self.anim.zeige(self.u)
-                self.details.config(text=f"Passt dazu: {self.u['name']}. {' '.join(self.u['schritte'])}\n"
-                                         f"Vorsicht: {self.u.get('vorsicht', '–')}")
             self.set_knoepfe([("Starten", self.start), spaeter, weg])
         else:
             self.lade_uebung()
             spec = [("Starten", self.start)]
-            if len(app.passende_uebungen()) > 1:
+            if len(app.uebungs_pool()) > 1:
                 spec.append(("Andere Übung", self.andere))
             self.set_knoepfe(spec + [spaeter, weg])
         self.zeige_uhr()

@@ -11,7 +11,7 @@ MAX_MIN = 240
 
 
 class Aufstehen:
-    """Ein Gang vom Platz weg, vom Klick auf „Ich stehe auf“ bis zur Auswahl."""
+    """Ein Gang vom Platz weg, vom Klick auf „Ich verlasse den Arbeitsplatz“ bis zur Auswahl."""
 
     def __init__(self, app, jetzt):
         self.app, self.start, self.ende = app, jetzt, None

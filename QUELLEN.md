@@ -48,6 +48,7 @@ Wert. Die App übernimmt deshalb keine Prozentvorgabe.
   Stehphasen, weil die VBG höchstens 20 min je Haltung empfiehlt.
 - Nur Sitztisch: 3 min Aufstehen statt Steharbeit, kein Stehziel.
 - Hinweisgrenzen: Sitzen über 60 min (angelehnt an ASR A6), Stehen über 20 min (VBG).
+- Arbeiten im Stehen: Hinweis nach 20 min Stehen (VBG), danach alle „Später“-Minuten erneut.
 - Übungen ohne Quellenangabe in `daten/uebungen.json`: allgemein übliche Übungen,
   von Rüdiger Neuweg (NAS) am 12.12.2026 freigegeben.
 - Tempo und Zeitablauf der geführten Übungen: Haltezeiten und Wiederholungen folgen den Übungstexten, die

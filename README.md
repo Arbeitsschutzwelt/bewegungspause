@@ -39,7 +39,8 @@ Menü, Linksklick die Einstellungen.
 
 | Menüpunkt | Wirkung |
 |---|---|
-| Ich stehe auf | misst die Zeit, bis man wieder da ist, und fragt, was man gemacht hat (auch im Widget) |
+| Ich verlasse den Arbeitsplatz | misst die Zeit, bis man wieder da ist, und fragt, was man gemacht hat (auch im Widget) |
+| Ich arbeite im Stehen | zählt die Zeit als Stehen; nach 20 min Hinweis, sich wieder zu setzen (auch im Widget) |
 | Stehpause jetzt / Übung jetzt | öffnet das Fenster sofort |
 | 1 Stunde pausieren | keine Erinnerungen für eine Stunde |
 | Tagesstatistik | Sitzen, Stehen, Bewegen und erledigte Pausen |

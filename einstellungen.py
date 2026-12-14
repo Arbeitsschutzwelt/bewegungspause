@@ -255,7 +255,6 @@ class Einstellungen:
         self.profil_text.grid(row=2, column=0, columnspan=3, sticky="w", pady=(4, 8))
         self.check(t, 3, "Stehpausen aktiv", "stand_on")
         self.check(t, 4, "Bewegungsübungen aktiv", "ex_on")
-        self.check(t, 5, "Zur Stehpause eine Steh-Übung vorschlagen", "stand_exercise")
         self.spin(t, 6, "Tagesziel Stehen + Bewegen", "tagesziel", "Minuten (0 = aus)")
         self.check(t, 7, "Bei Rückstand zusätzliche Stehphasen (nur Empfohlen)", "nachholen")
         eigen = ttk.LabelFrame(t, text="Eigene Zeiten (nur bei „Benutzerdefiniert“)", padding=8)
@@ -499,7 +498,7 @@ class Einstellungen:
         except ValueError:
             messagebox.showerror(APP, "Bitte gültige Uhrzeiten eingeben (HH:MM, Beginn vor Ende).", parent=w)
             return
-        for k in ("stand_on", "ex_on", "stand_exercise", "nachholen", "autostart", "widget", "sprechen"):
+        for k in ("stand_on", "ex_on", "nachholen", "autostart", "widget", "sprechen"):
             new[k] = v[k].get()
         new["work_start"], new["work_end"] = f"{s:%H:%M}", f"{e:%H:%M}"
         new["work_days"] = [i for i, x in enumerate(self.dayv) if x.get()]

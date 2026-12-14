@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.8
+
+- Die Stehpause zeigt keine Übung mehr. Übungen passen zur Haltung: im Sitzen Sitzübungen, nach einer Stehpause
+  und beim Arbeiten im Stehen Stehübungen.
+- Widget: neuer Knopf „Ich arbeite im Stehen“. Die Zeit zählt als Stehen, nach 20 Minuten kommt ein Hinweis,
+  sich wieder zu setzen. „Ich stehe auf“ heißt jetzt „Ich verlasse den Arbeitsplatz“.
+
 ## 2.7
 
 - Gesprochene Anweisungen: Auf Wunsch sagt eine Stimme die Übung an, nennt die Schritte, zählt mit und meldet sich
