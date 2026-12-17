@@ -15,7 +15,7 @@ import aktualisierung
 import aufstehen
 import einstellungen
 import uebungen
-from fenster import Hinweis, beep
+from fenster import Hinweis, beep, mittig
 from konfig import APP, CFG_FILE, IS_WIN, TEST_DIR, VERSION, load_cfg, mins, parse_hm, rhythmus, save_cfg, sitzdauer
 from statistik import Statistik
 from widget import Widget
@@ -389,9 +389,7 @@ class App:
                           "Setz dich wieder oder geh ein paar Schritte.", justify="left").pack(anchor="w", pady=(6, 14))
         ttk.Button(f, text="Ich setze mich wieder", command=self.hinsetzen).pack(side="left")
         ttk.Button(f, text=f"Noch stehen bleiben ({self.cfg['snooze']} min)", command=later).pack(side="left", padx=6)
-        w.update_idletasks()
-        w.geometry(f"+{max(0, w.winfo_screenwidth() - w.winfo_reqwidth() - 30)}"
-                   f"+{max(0, w.winfo_screenheight() - w.winfo_reqheight() - 90)}")
+        mittig(w)
         beep()
 
     def schliesse_steh_hinweis(self):

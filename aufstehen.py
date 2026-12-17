@@ -3,6 +3,7 @@ import datetime as dt
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from fenster import mittig
 from konfig import APP, TATEN
 
 LEERLAUF = 30        # Sekunden ohne Eingabe, ab denen die nächste Eingabe als Rückkehr gilt
@@ -72,9 +73,7 @@ class Aufstehen:
         u.pack(fill="x", pady=(12, 0))
         ttk.Button(u, text="Noch unterwegs", command=self.weiter).pack(side="left")
         ttk.Button(u, text="Nicht zählen", command=self.verwerfen).pack(side="left", padx=6)
-        w.update_idletasks()
-        w.geometry(f"+{max(0, w.winfo_screenwidth() - w.winfo_reqwidth() - 30)}"
-                   f"+{max(0, w.winfo_screenheight() - w.winfo_reqheight() - 90)}")
+        mittig(w)
         w.lift()
 
     def schliesse(self):

@@ -3,12 +3,14 @@ import json
 import os
 import sys
 import tempfile
+import types
 
 os.environ["BEWEGUNGSPAUSE_DATEN"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
+import fenster
 import figur
 import konfig
 import uebungen
@@ -569,3 +571,14 @@ def test_im_stehen_arbeiten(tmp_path, monkeypatch):
     a.stehen_umschalten()
     a.gang_umschalten()                                         # Platz verlassen beendet das Stehen
     assert a.stehen_seit is None and a.gang
+
+
+def test_fenster_in_der_mitte():
+    def lage(b, h):
+        orte = []
+        w = types.SimpleNamespace(update_idletasks=lambda: None, winfo_screenwidth=lambda: 1920, winfo_screenheight=lambda: 1080,
+                                  winfo_reqwidth=lambda: b, winfo_reqheight=lambda: h, geometry=orte.append)
+        fenster.mittig(w)
+        return orte[0]
+    assert lage(500, 590) == "+710+200"
+    assert lage(3000, 2000) == "+0+0"  # größer als der Bildschirm: Titelleiste bleibt sichtbar

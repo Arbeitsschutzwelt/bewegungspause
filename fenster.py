@@ -30,6 +30,14 @@ STEHTEXT = {
 }
 
 
+def mittig(w):
+    """Fenster in die Bildschirmmitte setzen, 90 Pixel bleiben für Titel- und Taskleiste."""
+    w.update_idletasks()
+    x = max(0, (w.winfo_screenwidth() - w.winfo_reqwidth()) // 2)
+    y = max(0, (w.winfo_screenheight() - w.winfo_reqheight() - 90) // 2)
+    w.geometry(f"+{x}+{y}")
+
+
 def beep():
     if os.name == "nt":
         import winsound
@@ -181,7 +189,10 @@ class Hinweis:
     def platzieren(self):
         w = self.w
         w.geometry("")
-        w.update_idletasks()
+        if not self.ist_klein:
+            mittig(w)
+            return
+        w.update_idletasks()  # die kleine Uhr läuft neben der Arbeit, deshalb in der Ecke
         x = max(0, w.winfo_screenwidth() - w.winfo_reqwidth() - 30)
         y = max(0, w.winfo_screenheight() - w.winfo_reqheight() - 90)
         w.geometry(f"+{x}+{y}")

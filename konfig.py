@@ -5,7 +5,7 @@ import os
 import sys
 
 APP = "Bewegungspause"
-VERSION = "2.8"
+VERSION = "2.9"
 IS_WIN = os.name == "nt"
 # BEWEGUNGSPAUSE_DATEN lenkt den Datenordner um (Tests)
 TEST_DIR = os.environ.get("BEWEGUNGSPAUSE_DATEN")

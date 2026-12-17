@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.9
+
+- Die Fenster für Stehpause, Übung, langes Stehen und „Willkommen zurück!“ öffnen sich in der Bildschirmmitte.
+  Verkleinert bleibt die Uhr unten rechts.
+
 ## 2.8
 
 - Die Stehpause zeigt keine Übung mehr. Übungen passen zur Haltung: im Sitzen Sitzübungen, nach einer Stehpause
