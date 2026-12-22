@@ -9,6 +9,7 @@ from tkinter import messagebox, ttk
 
 from PIL import Image, ImageTk
 
+import arbeitsplatz
 import sprache
 
 from konfig import (APP, ARBEITSPLATZ, DATEN_DIR, EINSTEIGER, GESUNDHEIT, GRENZEN, IMPRESSUM, IS_WIN, PROFILE, QUELLEN,
@@ -116,6 +117,7 @@ def frage_arbeitsplatz(app, erststart=False):
         app.reset_timers(dt.datetime.now())
         app.icon.update_menu()
         zu()
+        arbeitsplatz.einmal(app)
 
     w.protocol("WM_DELETE_WINDOW", zu)
     for k, name in ARBEITSPLATZ.items():

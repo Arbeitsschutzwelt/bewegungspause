@@ -129,6 +129,12 @@ def _mensch(u, p, groesse):
     # Möbel
     if u.get("requisit") == "wand":
         s.rechteck(205, 20, 213, BODEN + 4, MOEBEL, 2)
+    if u.get("requisit") == "schreibtisch" and seite:
+        hx, hy = v(arm["r"][2])
+        s.linie([(hx - 10, hy + 6), (W - 8, hy + 6)], MOEBEL, 6)          # Platte unter den Händen
+        s.linie([(W - 16, hy + 6), (W - 16, BODEN + 2)], MOEBEL, 4)      # Tischbein
+        s.linie([(W - 34, hy + 3), (W - 34, hy - 20)], MOEBEL, 4)        # Bildschirmfuß
+        s.linie([(W - 40, hy - 18), (W - 31, hy - 64)], MOEBEL, 6)       # Bildschirm, leicht nach hinten geneigt
     if sitzt or u.get("requisit") == "stuhl":
         cx, cy = (x0, y0 + 7) if sitzt else (W / 2 + u.get("versatz", 0) - 42, BODEN - 38)
         if seite:

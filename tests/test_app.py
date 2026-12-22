@@ -582,3 +582,74 @@ def test_fenster_in_der_mitte():
         return orte[0]
     assert lage(500, 590) == "+710+200"
     assert lage(3000, 2000) == "+0+0"  # größer als der Bildschirm: Titelleiste bleibt sichtbar
+
+
+# ----- Arbeitsplatz einstellen und Selbstcheck -----
+import arbeitsplatz as ap
+
+AP = ap.inhalt()
+
+
+def test_arbeitsplatz_daten_vollstaendig():
+    ids = [q["id"] for g in AP["gruppen"] for q in g["fragen"]]
+    assert len(ids) == len(set(ids)) == 33
+    for g in AP["gruppen"]:
+        for q in g["fragen"]:
+            assert q["wenn_nein"] in ap.ART and q["text"] and q["tipp"] and q["asr"]
+    for s in AP["schritte"]:
+        plaetze = s.get("nur", list(konfig.ARBEITSPLATZ))
+        assert not isinstance(s["text"], dict) or set(plaetze) <= set(s["text"])
+        assert s["basis"] in ("sitzen", "stehen") and s["asr"]
+        assert ap.figur_zu(s).size == (figur.W, figur.W)
+
+
+def test_schritte_passen_zum_arbeitsplatz():
+    sitz = ap.schritte(AP, "sitz")
+    assert [s["id"] for s in sitz][-1] == "licht"                      # ohne Stehschritt
+    assert "feste Höhe" in sitz[1]["text"]
+    tisch = ap.schritte(AP, "tisch")
+    assert tisch[-1]["id"] == "stehen" and "Fahr den Tisch hoch" in tisch[-1]["text"]
+
+
+def test_selbstcheck_auswertung():
+    a = {"A1": "Nein", "A2": "Weiß nicht", "C4": "Nein", "A3": "Ja", "A8": "Trifft nicht zu", "A5": "Nein"}
+    erg = ap.auswertung(AP["gruppen"], a)
+    assert [q["id"] for q, _ in erg["Bitte melden"]] == ["A1"]
+    assert [q["id"] for q, _ in erg["Selbst beheben"]] == ["A2", "A5"]
+    assert [q["id"] for q, _ in erg["Empfehlung"]] == ["C4"]
+
+
+def test_selbstcheck_pdf(tmp_path):
+    pfad = tmp_path / "check.pdf"
+    a = {q["id"]: "Nein" for g in AP["gruppen"] for q in g["fragen"]}
+    ap.pdf_schreiben(pfad, ap.pdf_bloecke(AP, a, "Jürgen Weiß", "Büro 2 (oben)", dt.date(2026, 12, 22)))
+    roh = pfad.read_bytes()
+    assert roh.startswith(b"%PDF-1.4") and roh.rstrip().endswith(b"%%EOF")
+    xref = int(roh.rsplit(b"startxref", 1)[1].split()[0])
+    assert roh[xref:xref + 4] == b"xref"
+    pypdf = pytest.importorskip("pypdf")
+    r = pypdf.PdfReader(pfad)
+    text = " ".join(s.extract_text() for s in r.pages)
+    assert len(r.pages) >= 2
+    for teil in ("Jürgen Weiß", "Büro 2 (oben)", "22.12.2026", "Bitte melden (", "ersetzt sie nicht", "160 × 80 cm"):
+        assert teil in text
+
+
+def test_selbstcheck_erinnerung():
+    cfg = {"selbstcheck_zuletzt": "", "selbstcheck_erinnert": ""}
+    heute = dt.date(2027, 12, 22)
+    assert not ap.faellig(cfg, heute)                                  # noch nie gemacht
+    cfg["selbstcheck_zuletzt"] = "2027-01-10"
+    assert not ap.faellig(cfg, heute)
+    cfg["selbstcheck_zuletzt"] = "2026-12-21"
+    assert ap.faellig(cfg, heute)
+    cfg["selbstcheck_erinnert"] = "2027-12-01"
+    assert not ap.faellig(cfg, heute)                                  # vor 21 Tagen abgelehnt
+    cfg["selbstcheck_erinnert"] = "2027-11-01"
+    assert ap.faellig(cfg, heute)
+
+
+def test_selbstcheck_datum_wird_geprueft():
+    schreib({"selbstcheck_zuletzt": "kaputt", "anleitung_gezeigt": "ja"})
+    cfg = konfig.load_cfg(ALLE)
+    assert cfg["selbstcheck_zuletzt"] == "" and cfg["anleitung_gezeigt"] is False

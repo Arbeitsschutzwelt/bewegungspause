@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.10
+
+- Neu im Menü „Arbeitsplatz einstellen“: Schritt für Schritt Stuhl, Tisch, Tastatur und Maus, Bildschirm, Licht und
+  Arbeiten im Stehen nach ASR A6. Erscheint einmal von selbst.
+- Neu im Menü „Selbstcheck Arbeitsplatz“: 33 Fragen zum Bildschirmarbeitsplatz, Ergebnis mit „Bitte melden“ und
+  „Selbst beheben“ als PDF. Die Antworten bleiben auf dem Rechner. Erinnerung nach einem Jahr.
+
 ## 2.9
 
 - Die Fenster für Stehpause, Übung, langes Stehen und „Willkommen zurück!“ öffnen sich in der Bildschirmmitte.

@@ -12,6 +12,7 @@ import pystray
 from PIL import Image, ImageDraw, ImageTk
 
 import aktualisierung
+import arbeitsplatz
 import aufstehen
 import einstellungen
 import uebungen
@@ -140,6 +141,8 @@ class App:
             M("Tagesstatistik", post(lambda: einstellungen.oeffnen(self, "statistik"))),
             M("Einstellungen", post(lambda: einstellungen.oeffnen(self)), default=True),
             M("Tracker-Widget", post(self.widget_umschalten), checked=lambda item: self.cfg["widget"]),
+            M("Arbeitsplatz einstellen", post(lambda: arbeitsplatz.Anleitung(self))),
+            M("Selbstcheck Arbeitsplatz", post(lambda: arbeitsplatz.Selbstcheck(self))),
             M("Bedienungsanleitung", post(einstellungen.anleitung)),
             pystray.Menu.SEPARATOR,
             M("Beenden", post(self.quit)),
@@ -281,6 +284,7 @@ class App:
             if self.widget:
                 self.widget.aktualisieren()
             self.update.takt(dt.datetime.now())
+            arbeitsplatz.erinnern(self, dt.date.today())
         except Exception as e:  # App soll im Hintergrund nie abstürzen
             melde_fehler(e)
         self.root.after(1000, self.tick)
@@ -455,6 +459,7 @@ class App:
             messagebox.showwarning(APP, "Diese Übungen konnte ich nicht laden:\n\n" + "\n".join(self.uebungs_fehler))
         if not self.cfg["arbeitsplatz"]:
             einstellungen.frage_arbeitsplatz(self, self.first_run)
+        arbeitsplatz.einmal(self)
         self.zeige_widget()
         aktualisierung.raeume_auf(self)
         if self.cfg["arbeitsplatz"] and not self.cfg["updates"]:

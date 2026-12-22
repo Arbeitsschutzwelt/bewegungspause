@@ -9,6 +9,7 @@ Stand: 11.12.2026. „Gelesen“ heißt: Der Originaltext lag vor. Was nicht bel
 |---|---|---|
 | [ArbStättV, Anhang 6.1 Abs. 2 und 3](https://www.gesetze-im-internet.de/arbst_ttv_2004/anhang.html) | Bildschirmarbeit durch andere Tätigkeiten oder regelmäßige Erholungszeiten unterbrechen; Raum für wechselnde Arbeitshaltungen. Keine Minutenwerte. | gelesen |
 | [ASR A6 Bildschirmarbeit, Ausgabe 07/2024, Nr. 5.3](https://www.baua.de/DE/Angebote/Regelwerk/ASR/pdf/ASR-A6.pdf?__blob=publicationFile&v=4) | Hinweis: ca. 5 min Erholungszeit je Stunde ununterbrochener Bildschirmarbeit haben sich bewährt, günstig mit Bewegungsübungen. Mehrere kurze Pausen statt weniger langer, nicht zusammenlegen. | gelesen |
+| ASR A6, Nr. 5.2, 6.1, 6.3.1 bis 6.3.14 | Grundlage für „Arbeitsplatz einstellen“ und den Selbstcheck: Referenzsitzhaltung, Sehabstand mind. 500 mm, Blicklinie 30–35° nach unten, Arbeitsfläche 1600 × 800 mm, Bewegungsfläche 1,5 m², Stuhl, Fußstütze, Blendung, Unterweisung. Fragen und Tipps in eigenen Worten in `daten/arbeitsplatz.json`. | gelesen |
 | ASR A6, Nr. 6.3.9 | Statische Belastung auf ein Minimum reduzieren, z. B. durch mehrfachen Wechsel zwischen Sitzen und Stehen am Tag. Höhenverstellung 650–1250 mm bevorzugt. | gelesen |
 
 ## Unfallversicherungsträger und BAuA

@@ -5,7 +5,7 @@ import os
 import sys
 
 APP = "Bewegungspause"
-VERSION = "2.9"
+VERSION = "2.10"
 IS_WIN = os.name == "nt"
 # BEWEGUNGSPAUSE_DATEN lenkt den Datenordner um (Tests)
 TEST_DIR = os.environ.get("BEWEGUNGSPAUSE_DATEN")
@@ -26,6 +26,8 @@ DEFAULTS = {
     "sprechen": False,           # Anweisungen zu den Übungen sprechen
     "updates": "",               # "ja"/"nein", leer = noch nicht gefragt
     "updates_zuletzt": "", "updates_aus": "",
+    "anleitung_gezeigt": False,  # Anleitung „Arbeitsplatz einstellen“ einmal angeboten
+    "selbstcheck_zuletzt": "", "selbstcheck_erinnert": "",
     "stand_on": True, "stand_interval": 45, "stand_duration": 10, "stand_max": 0,
     "ex_on": True, "ex_interval": 45, "ex_max": 0,
     "exercises": {},
@@ -163,7 +165,7 @@ def _gueltig(k, v):
         return v in ("", "ja", "nein")
     if k == "widget_pos":
         return isinstance(v, list) and len(v) in (0, 2) and all(type(x) is int for x in v)
-    if k == "einsteiger_start":
+    if k in ("einsteiger_start", "selbstcheck_zuletzt", "selbstcheck_erinnert"):
         try:
             return v == "" or bool(dt.date.fromisoformat(v))
         except (TypeError, ValueError):

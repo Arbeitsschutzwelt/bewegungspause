@@ -1,0 +1,122 @@
+{
+  "quelle": "ASR A6 „Bildschirmarbeit“, Ausgabe Juli 2024",
+  "schritte": [
+    {
+      "id": "stuhl", "titel": "Stuhl", "asr": "6.3.11, 6.3.12",
+      "basis": "sitzen", "betont": ["beine"],
+      "text": "Setz dich ganz nach hinten, der Rücken hat Kontakt zur Lehne. Stell die Sitzhöhe so ein, dass die Füße ganz auf dem Boden stehen und die Knie etwa im rechten Winkel oder etwas offener sind. Die Oberschenkel liegen auf, die Kniekehlen bleiben frei. Stell die Rückenlehne beweglich und den Gegendruck passend zu deinem Gewicht ein."
+    },
+    {
+      "id": "tisch", "titel": "Tisch", "asr": "6.3.1, 6.3.11, 6.3.13",
+      "basis": "sitzen", "betont": ["arme"],
+      "text": {
+        "tisch": "Lass die Oberarme locker hängen. Stell den Tisch so hoch, dass die Unterarme waagerecht aufliegen und die Hände auf Ellenbogenhöhe sind. Armlehnen auf Tischhöhe oder ganz nach unten.",
+        "pult": "Dein Sitztisch hat eine feste Höhe: Stell den Stuhl nach den Armen ein, nicht nach den Beinen. Die Unterarme liegen waagerecht auf. Erreichen die Füße dann den Boden nicht mehr ganz, brauchst du eine Fußstütze. Armlehnen auf Tischhöhe oder ganz nach unten.",
+        "sitz": "Dein Tisch hat eine feste Höhe: Stell den Stuhl nach den Armen ein, nicht nach den Beinen. Die Unterarme liegen waagerecht auf. Erreichen die Füße dann den Boden nicht mehr ganz, brauchst du eine Fußstütze. Armlehnen auf Tischhöhe oder ganz nach unten."
+      }
+    },
+    {
+      "id": "tastatur", "titel": "Tastatur und Maus", "asr": "6.3.5, 6.3.7",
+      "basis": "sitzen", "betont": ["arme"],
+      "text": "Tastatur mittig vor dich, flach, die Handballen liegen auf dem Tisch. Hände in Verlängerung der Unterarme, Schultern nicht hochziehen. Die Maus direkt rechts oder links neben die Tastatur, damit du dich nicht drehen musst."
+    },
+    {
+      "id": "bildschirm", "titel": "Bildschirm", "asr": "6.1.3, 6.3.1 bis 6.3.4",
+      "basis": "sitzen", "betont": ["kopf"],
+      "text": "Den Bildschirm, den du am meisten nutzt, gerade vor dich. Abstand Augen–Bildschirm mindestens 50 cm; je größer der Bildschirm, desto weiter weg. Du schaust leicht nach unten auf die Bildschirmmitte, die oberste Zeile liegt unter Augenhöhe. Neige den Bildschirm so, dass du etwa senkrecht daraufschaust.\n\nSchrift so groß, dass du ohne Vorbeugen lesen kannst: Bildschirm in seiner höchsten Auflösung betreiben und die Schrift über die Skalierung vergrößern. Zwei gleich genutzte Bildschirme dicht nebeneinander, die Fuge vor dir. Am Notebook mit eigener Tastatur und Maus arbeiten, meist auch mit größerem Bildschirm."
+    },
+    {
+      "id": "licht", "titel": "Licht und Fenster", "asr": "6.1.4, 6.3.14",
+      "basis": "sitzen", "betont": [],
+      "text": "Schau parallel zum Fenster, kein helles Fenster vor oder hinter dem Bildschirm. Blendschutz nutzen, wenn die Sonne stört. Keine Lampe soll sich im Bildschirm spiegeln. Die Bildschirmhelligkeit ist richtig, wenn sie einem weißen Blatt Papier auf dem Tisch entspricht."
+    },
+    {
+      "id": "stehen", "titel": "Im Stehen", "asr": "6.3.9, 6.3.11",
+      "basis": "stehen", "betont": ["arme"], "nur": ["tisch", "pult"],
+      "text": {
+        "tisch": "Fahr den Tisch hoch, bis die Unterarme wieder waagerecht sind, und stell den Bildschirm nach. Es gelten dieselben Winkel wie im Sitzen. Wechsle mehrmals am Tag zwischen Sitzen und Stehen; auch im Sitzen die Haltung wechseln (vorn, mittig, hinten angelehnt).",
+        "pult": "Am Stehtisch oder Stehpult sollen die Unterarme waagerecht aufliegen; ist er verstellbar, stell ihn auf Ellenbogenhöhe. Es gelten dieselben Winkel wie im Sitzen. Wechsle mehrmals am Tag zwischen Sitzen und Stehen; auch im Sitzen die Haltung wechseln (vorn, mittig, hinten angelehnt)."
+      }
+    }
+  ],
+  "gruppen": [
+    {"titel": "Bildschirm", "fragen": [
+      {"id": "A1", "text": "Lässt sich dein Bildschirm in Höhe, Neigung und Drehung verstellen?", "wenn_nein": "M", "asr": "6.3.2 Abs. 1",
+       "tipp": "Bildschirm ohne Verstellung: um einen verstellbaren Fuß oder Monitorarm bitten."},
+      {"id": "A2", "text": "Sind deine Augen mindestens 50 cm vom Bildschirm entfernt?", "wenn_nein": "S", "asr": "6.3.1 Abs. 1",
+       "tipp": "Bildschirm weiter nach hinten stellen (Schritt „Bildschirm“)."},
+      {"id": "A3", "text": "Steht der Bildschirm, den du am meisten nutzt, gerade vor dir?", "wenn_nein": "S", "asr": "6.3.1, 6.3.3",
+       "tipp": "Hauptbildschirm mittig vor dich stellen."},
+      {"id": "A4", "text": "Schaust du leicht nach unten auf den Bildschirm (oberste Zeile unter Augenhöhe)?", "wenn_nein": "S", "asr": "6.3.2 Abs. 2",
+       "tipp": "Bildschirm absenken und leicht nach hinten neigen."},
+      {"id": "A5", "text": "Ist die Darstellung scharf und flimmerfrei, und liest du ohne Vorbeugen?", "wenn_nein": "SM", "asr": "6.1.1 bis 6.1.3",
+       "tipp": "Höchste Auflösung einstellen, Schrift über die Skalierung vergrößern. Flimmert es weiter, melden."},
+      {"id": "A6", "text": "Ist der Bildschirm matt, ohne störende Spiegelungen?", "wenn_nein": "SM", "asr": "6.3.2 Abs. 5, 6.3.14",
+       "tipp": "Bildschirm drehen oder verschieben, bis nichts mehr spiegelt. Glänzender Bildschirm: melden."},
+      {"id": "A7", "text": "Reicht die Bildschirmgröße (mind. 17 Zoll, bei vielen Fenstern Breitbild oder zwei Bildschirme)?", "wenn_nein": "M", "asr": "6.3.2 Abs. 3, 4",
+       "tipp": "Größeren oder zweiten Bildschirm anfragen."},
+      {"id": "A8", "text": "Nutzt du am Notebook eine eigene Tastatur und Maus?", "wenn_nein": "M", "asr": "6.3.4",
+       "tipp": "Tastatur, Maus und möglichst einen Bildschirm für das Notebook anfragen."}
+    ]},
+    {"titel": "Tastatur und Maus", "fragen": [
+      {"id": "B1", "text": "Ist die Tastatur vom Bildschirm getrennt, flach und rutscht nicht?", "wenn_nein": "M", "asr": "6.3.5 Abs. 1",
+       "tipp": "Geeignete flache Tastatur anfragen."},
+      {"id": "B2", "text": "Liegt die Tastatur mittig vor dir und die Maus direkt daneben?", "wenn_nein": "S", "asr": "6.3.7",
+       "tipp": "Tastatur mittig, Maus direkt daneben (Schritt „Tastatur und Maus“)."},
+      {"id": "B3", "text": "Sind deine Unterarme beim Tippen etwa waagerecht, ohne hochgezogene Schultern?", "wenn_nein": "S", "asr": "6.3.1, 6.3.11",
+       "tipp": "Tisch oder Stuhl nachstellen (Schritte „Stuhl“ und „Tisch“)."},
+      {"id": "B4", "text": "Ist die Beschriftung der Tasten gut lesbar?", "wenn_nein": "M", "asr": "6.3.5 Abs. 4",
+       "tipp": "Abgenutzte Tastatur ersetzen lassen."}
+    ]},
+    {"titel": "Tisch und Platz", "fragen": [
+      {"id": "C1", "text": "Ist die Arbeitsfläche mindestens 160 × 80 cm groß (120 cm bei einem Bildschirm und wenig Papier)?", "wenn_nein": "M", "asr": "6.3.10 Abs. 2",
+       "tipp": "Größere Arbeitsfläche anfragen."},
+      {"id": "C2", "text": "Hast du unter dem Tisch genug Platz für die Beine, ohne Kisten oder Rechner im Weg?", "wenn_nein": "SM", "asr": "6.3.9 Abs. 4",
+       "tipp": "Beinraum frei räumen; geht das nicht, melden."},
+      {"id": "C3", "text": "Ist vor dem Tisch mindestens 1 × 1 m frei, insgesamt 1,5 m²?", "wenn_nein": "SM", "asr": "6.3.9 Abs. 3",
+       "tipp": "Fläche vor dem Tisch frei räumen; reicht der Platz nicht, melden."},
+      {"id": "C4", "text": "Ist der Tisch höhenverstellbar? (Empfehlung, keine Pflicht)", "wenn_nein": "H", "asr": "6.3.9 Hinweise",
+       "tipp": "Ein höhenverstellbarer Tisch erleichtert den Wechsel zwischen Sitzen und Stehen."},
+      {"id": "C5", "text": "Sind Kanten und Ecken ohne scharfe Stellen?", "wenn_nein": "M", "asr": "6.3.1 Abs. 2",
+       "tipp": "Scharfe Kanten melden."}
+    ]},
+    {"titel": "Stuhl", "fragen": [
+      {"id": "D1", "text": "Kannst du den Stuhl so einstellen, dass die Füße flach stehen und die Unterarme waagerecht sind, notfalls mit Fußstütze?", "wenn_nein": "SM", "asr": "6.3.12 Abs. 2, 6.3.13",
+       "tipp": "Stuhl nach Schritt „Stuhl“ und „Tisch“ einstellen; fehlt eine Fußstütze, melden."},
+      {"id": "D2", "text": "Ist die Rückenlehne beweglich und auf dein Gewicht einstellbar?", "wenn_nein": "M", "asr": "6.3.12 Abs. 2 Nr. 3",
+       "tipp": "Geeigneten Bürostuhl anfragen."},
+      {"id": "D3", "text": "Liegen die Oberschenkel auf, und bleiben die Kniekehlen frei?", "wenn_nein": "SM", "asr": "6.3.12 Abs. 2 Nr. 4",
+       "tipp": "Sitztiefe einstellen; geht das nicht, melden."},
+      {"id": "D4", "text": "Steht der Stuhl sicher, und rollt er leer nicht von allein weg?", "wenn_nein": "M", "asr": "6.3.12 Abs. 2 Nr. 5, 7",
+       "tipp": "Stuhl prüfen lassen."},
+      {"id": "D5", "text": "Lassen sich die Armlehnen auf Tischhöhe einstellen?", "wenn_nein": "SM", "asr": "6.3.12 Abs. 2 Nr. 8",
+       "tipp": "Armlehnen auf Tischhöhe stellen; geht das nicht, melden."}
+    ]},
+    {"titel": "Licht und Umgebung", "fragen": [
+      {"id": "E1", "text": "Schaust du parallel zum Fenster, ohne helles Fenster vor oder hinter dem Bildschirm?", "wenn_nein": "SM", "asr": "6.3.14 Abs. 7",
+       "tipp": "Tisch oder Bildschirm drehen (Schritt „Licht und Fenster“); geht das nicht, melden."},
+      {"id": "E2", "text": "Hat das Fenster einen verstellbaren Blendschutz?", "wenn_nein": "M", "asr": "6.3.14 Abs. 9",
+       "tipp": "Blendschutz anfragen."},
+      {"id": "E3", "text": "Blendet dich keine Lampe, und spiegelt sich keine im Bildschirm?", "wenn_nein": "SM", "asr": "6.3.14 Abs. 5, 8",
+       "tipp": "Bildschirm verschieben; hilft das nicht, melden."},
+      {"id": "E4", "text": "Ist es hell genug für Papier und Bildschirm?", "wenn_nein": "M", "asr": "6.3.14 Abs. 2, ASR A3.4",
+       "tipp": "Beleuchtung prüfen lassen, ggf. Arbeitsplatzleuchte."},
+      {"id": "E5", "text": "Kannst du ohne störenden Lärm konzentriert arbeiten?", "wenn_nein": "M", "asr": "4 Abs. 4, ASR A3.7",
+       "tipp": "Lärmquelle melden."},
+      {"id": "E6", "text": "Sind Temperatur und Luft meist angenehm, auch neben den Geräten?", "wenn_nein": "M", "asr": "6.3.15, ASR A3.5, A3.6",
+       "tipp": "Raumklima melden."}
+    ]},
+    {"titel": "Arbeitsablauf", "fragen": [
+      {"id": "F1", "text": "Unterbrichst du die Bildschirmarbeit regelmäßig durch andere Tätigkeiten oder kurze Pausen?", "wenn_nein": "S", "asr": "5.3",
+       "tipp": "Die Bewegungspause erinnert dich daran."},
+      {"id": "F2", "text": "Wechselst du mehrmals am Tag zwischen Sitzen, Stehen und Gehen?", "wenn_nein": "S", "asr": "6.3.9 Abs. 1",
+       "tipp": "Die Bewegungspause erinnert dich daran."},
+      {"id": "F3", "text": "Lassen sich in deinen Programmen Schriftgröße und Kontrast anpassen?", "wenn_nein": "M", "asr": "6.1.4, 6.2",
+       "tipp": "Programme ohne Anpassung melden."},
+      {"id": "F4", "text": "Wurdest du im letzten Jahr unterwiesen, wie du Stuhl, Tisch und Bildschirm einstellst?", "wenn_nein": "M", "asr": "5.2",
+       "tipp": "Unterweisung anfragen."},
+      {"id": "F5", "text": "Wurde dir eine arbeitsmedizinische Vorsorge zu Bildschirmarbeit (Augen) angeboten?", "wenn_nein": "M", "asr": "5.1 Abs. 1, ArbMedVV",
+       "tipp": "Angebotsvorsorge nachfragen."}
+    ]}
+  ]
+}
